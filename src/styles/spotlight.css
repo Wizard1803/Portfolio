@@ -1,0 +1,84 @@
+/* Theatrical Fixed Apex Spotlight */
+
+.spotlight-container {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  max-width: 1200px;
+  height: 950px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+/* 1. Intense specular apex light source directly at ceiling center */
+.spotlight-source-pin {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -30%);
+  width: 220px;
+  height: 48px;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.35) 40%,
+    transparent 100%
+  );
+  filter: blur(8px);
+}
+
+/* 2. Downward physical light cone beam */
+.spotlight-conical-beam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 680px;
+  height: 520px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.20) 0%,
+    rgba(255, 255, 255, 0.08) 25%,
+    rgba(255, 255, 255, 0.02) 65%,
+    transparent 100%
+  );
+  clip-path: polygon(38% 0%, 62% 0%, 96% 100%, 4% 100%);
+  filter: blur(24px);
+}
+
+/* 3. Primary wide ambient beam for soft atmospheric falloff */
+.spotlight-apex-beam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    50% 65% at 50% 0%,
+    var(--spotlight-core) 0%,
+    var(--spotlight-mid) 40%,
+    var(--spotlight-outer) 100%
+  );
+  filter: blur(14px);
+}
+
+/* 4. Secondary wide focal haze */
+.spotlight-focal-cone {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 820px;
+  height: 600px;
+  background: radial-gradient(
+    45% 65% at 50% 0%,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.02) 45%,
+    transparent 80%
+  );
+  filter: blur(20px);
+}
