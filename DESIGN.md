@@ -1,159 +1,101 @@
-# Design System Specification — Piyush Kumawat Executive Portfolio
+# Design System Specification — Piyush Kumawat Portfolio
 
-> Derived from approved design preview mockups and `/stitch-design-taste`, `/apple-design`, `/high-end-visual-design`, `/color-system`.
-
----
-
-## 1. Atmosphere & Vibe
-
-- **Visual Tone:** Theatrical, architectural, tactile, high-agency engineering.
-- **Lighting Paradigm:** Singular overhead theatrical spotlight emitting from viewport apex `(x: 50%, y: 0)`.
-- **Canvas Depth:** Multi-plane spatial hierarchy:
-  1. Base canvas (infinite black/obsidian plane)
-  2. Fixed ambient apex cone (atmospheric light)
-  3. Floating glass monolith (refracting light, casting occlusion shadow)
-  4. Content plane (razor-sharp typography, telemetry, sub-cards)
-  5. Perched signature layer (elevated z-index connecting light source to monolith)
+> Synced to the implemented visual architecture, CSS tokens, and `apple-design` motion rules.
 
 ---
 
-## 2. Color Calibration & Variables
+## 1. Atmosphere & Spatial Hierarchy
 
-### Canvas Toggle System
+- **Visual Tone:** Theatrical, restrained, tactile smoked glass over pure black.
+- **Lighting Paradigm:** Singular fixed overhead theatrical spotlight emitting from top center `(50%, -90px)`, complemented only on desktop fine pointers by a subtle `95px`-proximity cursor border catch and localized `120px` specular glass glint.
+- **Z-Depth Plane Stack:**
+  1. Base canvas (`#000000`)
+  2. Fixed 5-layer overhead spotlight (`Spotlight.jsx`, `z-1`)
+  3. Floating smoked-glass monolith slab (`GlassMonolith.jsx`, `z-10`)
+  4. Nested top-lit & cursor-reactive sub-cards (`LitGlassCard.jsx`, `ProfessionalStatement`)
+  5. Frosted glass refraction descender layer (`PerchedSignature` `refraction`, `z-20`, sinking to `z-5` on scroll)
+  6. Double-Fresnel perimeter bezels & specular crest (`z-25`–`z-27`)
+  7. Crisp luminous perched ink signature (`PerchedSignature` `ink`, `z-30`, sinking to `z-5` on scroll)
+
+---
+
+## 2. Color Calibration & Variables (`src/styles/index.css`)
+
 ```css
-/* Variant A: Pure Black (Default) */
-:root, [data-canvas="black"] {
+:root {
   --canvas-bg: #000000;
-  --spotlight-core: rgba(255, 255, 255, 0.14);
-  --spotlight-mid: rgba(255, 255, 255, 0.04);
+  --spotlight-core: rgba(255, 255, 255, 0.16);
+  --spotlight-mid: rgba(255, 255, 255, 0.05);
   --spotlight-outer: rgba(0, 0, 0, 0);
-  --slab-bg: rgba(255, 255, 255, 0.025);
-  --slab-border-top: rgba(255, 255, 255, 0.22);
-  --slab-border-side: rgba(255, 255, 255, 0.07);
-  --slab-border-bottom: rgba(255, 255, 255, 0.12);
-  --slab-shadow: 0 35px 80px -15px rgba(0, 0, 0, 0.95), 0 0 50px -10px rgba(255, 255, 255, 0.03);
-}
-
-/* Variant B: Deep Obsidian */
-[data-canvas="obsidian"] {
-  --canvas-bg: #09090b;
-  --spotlight-core: rgba(240, 243, 250, 0.12);
-  --spotlight-mid: rgba(230, 235, 245, 0.035);
-  --spotlight-outer: rgba(9, 9, 11, 0);
-  --slab-bg: rgba(255, 255, 255, 0.03);
-  --slab-border-top: rgba(255, 255, 255, 0.24);
-  --slab-border-side: rgba(255, 255, 255, 0.08);
-  --slab-border-bottom: rgba(255, 255, 255, 0.14);
-  --slab-shadow: 0 40px 90px -20px rgba(0, 0, 0, 0.98), 0 0 60px -15px rgba(255, 255, 255, 0.04);
+  --slab-shadow: 0 42px 100px -20px rgba(0, 0, 0, 0.96), 0 0 80px -15px rgba(255, 255, 255, 0.045);
 }
 ```
 
-### Neutral Text Hierarchy
-- **Text Primary (Headlines, Name):** `#EDEDED` (High-contrast pure off-white, never pure #FFF)
-- **Text Secondary (Body, Descriptions):** `#A1A1AA` (Muted Zinc-400)
-- **Text Tertiary (Labels, Metadata, Section Numbers):** `#71717A` (Zinc-500)
-- **Text Faint (Borders, Rules, Monospace brackets):** `#3F3F46` (Zinc-700)
+### Neutral Text Hierarchy (WCAG AA `>= 4.5:1`)
+- **Primary (`#FFFFFF` / `zinc-100`):** Perched signature, hero accent word, card headings, primary metric/button ink (`#09090B` on `#FFFFFF`).
+- **Body (`zinc-300` / `#EDEDED`):** Statement bio, tactical button text, capability headers (`zinc-100`).
+- **Secondary / Metadata (`zinc-400` / `zinc-400/80`):** Subtitles, card descriptions, capability lists, `In Progress` labels, footer copyright, bracket glyphs (`[ ]`).
 
-### Accent & Highlight Tokens
-- **Accent Light / Specular:** `rgba(255, 255, 255, 0.9)` for apex hair-edges
-- **Sub-card Fill:** `rgba(255, 255, 255, 0.02)` with `rgba(255, 255, 255, 0.06)` border
-- **Sub-card Hover Fill:** `rgba(255, 255, 255, 0.04)` with `rgba(255, 255, 255, 0.12)` border
+### Glass Surface & Fresnel Tokens (`src/styles/glass.css`)
+- **Monolith Slab (`.glass-monolith-slab`):** Vertical gradient `rgba(255,255,255,0.022 → 0.012 → 0.016)`, `border: 1px solid rgba(255,255,255,0.05)`; `.is-lit` adds `backdrop-filter: blur(22px) saturate(145%) brightness(1.04)` + `0.035` fractal noise scatter.
+- **Outer Bezel & Inner Chamfer:** `1.4px` outer perimeter rim + `2.8px` inset `1.1px` cool-tinted inner chamfer (`rgba(226,236,255,0.28)`), driven by `320dvh` scroll-locked beams (`--bezel-travel`).
+- **Sub-Cards (`@layer components`):**
+  - `.glass-sub-card`: `rgba(255,255,255,0.04 → 0.016)`, `border-radius: 1.125rem` (`18px`).
+  - `.glass-sub-card-lit`: `rgba(255,255,255,0.046 → 0.018)` showcase fill for `Education`.
+  - Hover brightening (`brightness(1.12)`) scoped strictly to `a.glass-sub-card:hover, a.glass-sub-card-lit:hover` inside `@media (hover: hover) and (pointer: fine)`.
 
 ---
 
 ## 3. Typographic Architecture
 
-| Font Family | Weights | Role | Rules |
-|---|---|---|---|
-| **Playfair Display** | 400 Italic, 600 Italic | Signature Name, Editorial Emphasis ("break", "crafted") | Never use upright. Always italic. Tracking: `-0.01em` |
-| **Geist Sans** | 400, 500, 600 | Headlines, Body Text, Bio, Project Titles | Clean geometric Grotesk. Letter spacing: `-0.02em` for H1/H2 |
-| **JetBrains Mono** | 400, 500 | Section Headers `[ 01 // ]`, Telemetry, Tech Pills, Metadata | All uppercase for section headers. Tracking: `+0.12em` |
+### CSS `@theme` Font Stacks (`src/styles/index.css`)
+- `--font-sans`: `'Geist', -apple-system, BlinkMacSystemFont, ui-sans-serif, 'Segoe UI Variable', system-ui, sans-serif`
+- `--font-display`: `'Bricolage Grotesque', 'Geist', -apple-system, ui-sans-serif, sans-serif` (with `font-optical-sizing: auto`)
+- `--font-mono`: `'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`
+- `--font-serif`: `'Playfair Display', 'New York', ui-serif, serif`
+- `.font-purgatory`: `'Purgatory', cursive` (self-hosted WOFF2 `/fonts/purgatory.woff2`)
 
 ### Typographic Scale
-- **Signature Perched Name:** `clamp(2.5rem, 5vw, 3.75rem)` — Playfair Display Italic
-- **Primary Hero Headline:** `clamp(1.75rem, 3.5vw, 2.5rem)` — Geist Sans SemiBold
-- **Section Headers:** `0.75rem` (`12px`) — JetBrains Mono, `uppercase tracking-[0.14em]`
-- **Project Titles:** `1.25rem` (`20px`) — Geist Sans Medium
-- **Body Copy:** `0.9375rem` (`15px`) — Geist Sans Regular, `leading-relaxed`
-- **Telemetry Numbers:** `1.125rem` (`18px`) — JetBrains Mono SemiBold
-- **Tag Pills:** `0.6875rem` (`11px`) — JetBrains Mono Regular
+- **Perched Signature:** `clamp(2.55rem, 6vw, 5.4rem)` — `Purgatory` (`Piyush` `< 640px`, `Piyush Kumawat` `>= 640px`).
+- **Hero Headline (`<h2>`):** `clamp(1.5rem, 3.8dvh, 2.5rem)`, weight `300`, `leading-[1.15]`, `tracking-[-0.025em]`, italic `Playfair Display` `400` on `"break"`.
+- **Bio Statement:** `clamp(0.875rem, 1.85dvh, 1.02rem)` — `Geist`, `leading-[1.6]`.
+- **Card / Degree Headings:** `clamp(0.92rem, 1.85dvh, 1.05rem)` (`Education`: `clamp(0.95rem, 1.9dvh, 1.1rem)`), `Bricolage Grotesque` `500`, `tracking-[-0.015em]`.
+- **Capabilities Columns:** `13px–14px` headers (`tracking-[-0.01em]`), `11px–12px` items.
+- **Tech Tags & Footer:** `0.6875rem` / `10px–11px` — `JetBrains Mono` (`tracking-[0.04em]`–`0.06em`).
 
 ---
 
-## 4. Component Architectural Blueprints
+## 4. Component Blueprints
 
-### A. The Fixed Top-Apex Spotlight (`Spotlight.jsx`)
-- Position: `fixed`, `top: 0`, `left: 50%`, `transform: translateX(-50%)`, `pointer-events: none`, `z-index: 0`.
-- Dimensions: `width: 100vw; max-width: 1200px; height: 900px;`
-- Gradient definition:
-  ```css
-  background: radial-gradient(
-    60% 70% at 50% 0%,
-    var(--spotlight-core) 0%,
-    var(--spotlight-mid) 45%,
-    var(--spotlight-outer) 100%
-  );
-  ```
-- Sub-layer: Downward beam cone with linear mask to soften sides.
-
-### B. The Monolith Glass Slab (`GlassMonolith.jsx`)
-- Width: `w-full max-w-[660px] md:max-w-[700px]`
-- Margins: `mx-auto mt-24 mb-32 px-6 py-10 md:px-10 md:py-14`
-- Corner radius: `rounded-[2.5rem]` (`40px`)
-- Backdrop filter: `backdrop-blur-[24px]`
-- Machined Double-Bezel Border:
-  - Gradient border via `border border-transparent` with gradient background clip or pseudo-element
-  - Inset specular highlight: `box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.18)`
-  - Ambient shadow: `var(--slab-shadow)`
-
-### C. Fading Section Header (`SectionHeader.jsx`)
-- Format: `[ {number} // {TITLE} ]`
-- Styling: JetBrains Mono, uppercase, `text-zinc-400`
-- Decorative Rule: A horizontal hairline (`h-[1px]`) stretching to the right, using `mask-image: linear-gradient(to right, white, transparent)` to dissolve into the glass slab.
-
-### D. Reusable Glass Sub-Card (`GlassCard.jsx`)
-- Background: `bg-white/[0.02] hover:bg-white/[0.04]`
-- Border: `border border-white/[0.06] hover:border-white/[0.14]`
-- Radius: `rounded-2xl`
-- Padding: `p-6`
-- Transition: `transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]`
-
-### E. Tactical Pill Button (`PillButton.jsx`)
-- Shape: `rounded-full px-5 py-2.5`
-- Border: `border border-white/20 hover:border-white/50`
-- Fill: `bg-white/[0.04] hover:bg-white/[0.08]`
-- Nested Icon: Circular micro-container (`w-6 h-6 rounded-full bg-white/10 flex items-center justify-center ml-2`)
-- Motion: `whileHover={{ scale: 1.02 }}` and `whileTap={{ scale: 0.98 }}`
+- **`Spotlight.jsx` (`spotlight.css`):** Fixed 5-layer overhead optics (`apex-beam`, >115° `conical-beam` `blur(28px)`, volumetric `rays` `blur(16px)`, `280×88px` ceiling `source-pin`, `0.032` overlay grain).
+- **`PerchedSignature.jsx`:** Measures live bounding box + canvas `'uma'` ink drop to set `--sig-rim`, aligning letters flush on the upper glass ledge.
+- **`GlassMonolith.jsx`:** Unmounted until `'slab'`, rises unlit without backdrop blur, enables `.is-lit` + Double-Fresnel beams at `'light'`.
+- **`LitGlassCard.jsx`:** Renders `<motion.a>` when clickable (`as="a"`) or static `<div>`, overlays `.glass-card-ambient-rim` + `view()`-driven `.glass-card-top-rim` / `.glass-card-top-glaze` once lit, and inherits CSS `::before` border catch + `::after` glass glint.
+- **`ScrollThresholdCue.jsx`:** `24px` vertical `1px` light thread centered in the `~48px` chapter pause below `ProfessionalStatement`, fading out over `0px → 48px` scroll as `Education`–`Contact` emerge (`18px–78px` mobile / `24px–96px` desktop).
+- **`PillButton.jsx`:** Supports `primary` (`.primary-white-pill-btn`) and `outline` (`.tactical-pill-btn`) variants with nested circular icon badge, `APPLE_SPRING` scale, `:active` touch dimming, and `focus-visible` ring.
+- **`CustomCursor.jsx`:** Applies `32×32` inline SVG hardware cursors (`default`, `pointer`, `text`) on fine-pointer desktops and computes `95px` proximity `--mx`, `--my`, `--glow` in a single batched `rAF` pass.
 
 ---
 
 ## 5. Motion & Physics Specifications
 
-- **Default Spring Physics:**
-  ```javascript
-  export const springSmooth = {
-    type: "spring",
-    stiffness: 100,
-    damping: 20,
-    mass: 1
-  };
-  ```
-- **Scroll Reveal Config:**
-  ```javascript
-  export const fadeInUp = {
-    initial: { opacity: 0, y: 16 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-40px" },
-    transition: springSmooth
-  };
-  ```
-- **3D Tilt Physics:** Max `tiltAngle = 2.5deg` to preserve tactile realism without distortion.
+### 3-Act Entrance Timeline
+1. **Act 1 (`0ms`):** `'name'` — `PerchedSignature` scales `0.93 → 1` over `0.65s`.
+2. **Act 2 (`+950ms`):** `'slab'` — Monolith glides upward from `min(58vh, 540px)` over `0.95s` (`[0.22, 1, 0.36, 1]`), refraction blooms at `0.58s` delay.
+3. **Act 3 (`+1950ms`):** `'light'` — Spotlight (`0.90s`), Double-Fresnel borders (`0.85s`), card rims (`0.85s`), and scroll thread (`0.75s`) illuminate together.
+
+### Shared Apple Springs (`src/components/ui/apple-motion.js`)
+- `APPLE_SPRING`: `{ type: 'spring', stiffness: 420, damping: 36, mass: 0.8 }` (interactive hover/tap across pills, links, cards, and child arrow nudges).
+- `APPLE_REVEAL_SPRING`: `{ type: 'spring', stiffness: 320, damping: 34, mass: 0.9 }` (scroll-in reveal for `Capabilities` and `Contact`).
 
 ---
 
 ## 6. Accessibility & Responsive Floor
 
-- Minimum touch target: `44px` on all buttons and interactive anchors.
-- Mobile collapse: Below `768px`, monolith padding adjusts to `px-5 py-8`, asymmetric cards stack vertically with `gap-4`.
-- Never use `h-screen`; always use `min-h-[100dvh]`.
-- All text meets WCAG AA contrast (minimum 4.5:1 against glass fill).
+- **Responsive Breakpoints:**
+  - `< 640px` (Mobile): `Piyush` signature, `pt-[4.75rem]`, `px-5 pt-11 pb-7` slab, `2-col` Capabilities, `0px 110px` signature recession, `18px 78px` body emergence.
+  - `640px–767px` (`sm`): `Piyush Kumawat` signature, `sm:pt-[5.5rem]`, `sm:px-8 sm:pt-12 sm:pb-8` slab, `2-col` FeaturedWork, `4-col` Capabilities.
+  - `>= 768px` (`md+`): `md:pt-[32dvh]`, `0px 220px` signature recession, `24px 96px` body emergence.
+- **Touch & Input:** `>= 44px` tap targets on mobile, `touch-action: manipulation` on `a, button`, `@media (hover: hover) and (pointer: fine)` around CSS `:hover` rules to prevent sticky mobile hovers.
+- **Reduced Motion & Transparency:** `useReducedMotion()` bypasses transforms and curtain delays; `@media (prefers-reduced-motion: reduce)` halts CSS scroll/cursor animations; `@media (prefers-reduced-transparency: reduce)` switches glass surfaces to `#111114`.
+- **Viewport Safety:** Always uses `min-h-[100dvh]` (never `100vh`) and `overflow-x-clip`.

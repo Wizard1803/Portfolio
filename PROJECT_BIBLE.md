@@ -1,18 +1,17 @@
-# Project Bible — Piyush Kumawat Executive Portfolio
+# Project Bible — Piyush Kumawat Portfolio
 
-> **Source of Truth** for architecture, stack, design tokens, folder structure, and conventions.  
-> Governed by user global rules. In any conflict, this Bible wins.
+> **Source of Truth** for architecture, stack, folder structure, engineering conventions, and design constraints.  
+> Governed by user global rules; reflects the current finalized implementation.
 
 ---
 
 ## 1. Project Overview
 
-- **Subject:** Piyush Kumawat
-- **Profile:** Cybersecurity & Systems Engineering Undergraduate, Parul University (B.Tech CSE, 2023–2027)
-- **Domain Focus:** Low-level security, systems architecture, binary analysis, network telemetry, applied cryptography
-- **Audience:** Elite tech recruiters, security engineering leads, technical founders
-- **Design Philosophy:** Theatrical physical lighting, fixed top-apex spotlight, floating glass monolith slab, perched signature name. Not a generic dark SaaS template.
-- **Reference Spec:** Approved preview mockups in project root (`preview_exact_apex_and_name_1790365374826.jpg`, `preview_1_apex_spotlight_1789234807456.jpg`, `preview_card_fading_header_1790365666948.jpg`).
+- **Subject:** Piyush Kumawat ([echopiyush.me](https://echopiyush.me))
+- **Profile:** Final-year B.Tech Computer Science & Engineering student, Parul University, Vadodara, India (`2023 – 2027`)
+- **Domain Focus:** Offensive security, penetration testing, API & password security tooling (`HashTrace`, `Wraith`), HackTheBox / TryHackMe labs, HTB CPTS (In Progress)
+- **Audience:** Security engineering leads, penetration testing teams, technical recruiters
+- **Design Philosophy:** Pure `#000000` stage, singular fixed overhead spotlight, smoked frosted-glass monolith, dual-plane perched `Purgatory` signature, Apple-calibrated critically damped springs, and hardware-plane SVG cursor light catch.
 
 ---
 
@@ -20,101 +19,105 @@
 
 | Layer | Technology | Details / Version |
 |---|---|---|
-| **Runtime & Build** | Node.js + Vite | React 19 SPA, blazing fast HMR |
-| **Language** | JavaScript (ESNext / JSX) | High-velocity design iteration, zero type boilerplate |
-| **Styling** | Tailwind CSS v4 | CSS `@theme` tokens, modern utility syntax |
-| **Custom CSS** | Vanilla CSS | Physical spotlight radial cone, glass refraction, double-bezel borders |
-| **Animation Engine** | Framer Motion | Spring physics (`stiffness: 100, damping: 20`), `useScroll`, `useTransform` |
-| **Icons** | Lucide React | Clean, 1.5px stroke, 16–20px sizing |
-| **Typography** | Self-hosted WOFF2 | Playfair Display (Italic), Geist Sans, JetBrains Mono |
-| **Package Manager** | npm | Clean dependency tree |
-| **Deployment Target** | Vercel | Static production build |
+| **Runtime & Build** | Node.js + Vite | React `19.2.8` SPA, Vite `8.3.0` (`@vitejs/plugin-react`) |
+| **Language** | JavaScript (ESNext / JSX) | Lightweight iteration with editor `@types/react` hints |
+| **Styling** | Tailwind CSS v4 | `@tailwindcss/vite` `4.3.3`, `@theme` tokens, `@layer components` |
+| **Custom CSS** | Vanilla CSS | Overhead spotlight cone, Double-Fresnel bevels, `scroll(root)` / `view()` optics |
+| **Animation Engine** | Framer Motion | `13.4.4` critically damped springs (`APPLE_SPRING`), 3-act curtain reveal |
+| **Icons** | Lucide React | `1.48.0` (`1.5px–1.6px` stroke) + minimal geometric GitHub/LinkedIn SVGs |
+| **Typography** | Self-hosted WOFF2 + Google Fonts | `Purgatory` (WOFF2), `Bricolage Grotesque`, `Geist`, `Playfair Display` (Italic 400), `JetBrains Mono` |
+| **Linter** | Oxlint | `1.81.0` (`react`, `oxc` plugins) |
+| **Package Manager** | npm | Single static `dist/` build, zero runtime secrets |
 
 ---
 
-## 3. Strict Aesthetic Constraints (Anti-Patterns)
+## 3. Strict Aesthetic Constraints
 
-The following are **STRICTLY FORBIDDEN** in this codebase:
-1. **NO Emojis:** Zero emojis in code, text, tags, or UI. Use minimalist technical icons or monospace labels only.
-2. **NO Banned Fonts:** Never use Inter, Roboto, Arial, Times New Roman, Georgia, or system fallbacks for display.
-3. **NO Three.js / WebGL:** Must load instantly (<1s) on low-powered recruiter laptops without GPU throttling.
-4. **NO AI Clichés:** Banned copy words: *"Elevate"*, *"Seamless"*, *"Unleash"*, *"Passionate"*, *"Supercharge"*.
-5. **NO Centered Hero:** Hero content must have asymmetrical tension and precise left/editorial alignment.
-6. **NO Generic Drop Shadows:** No harsh `rgba(0,0,0,0.5)` shadows. Use multi-layered ambient occlusions tinted to canvas.
-7. **NO Symmetrical 3-Column Grids:** Project cards must use an asymmetrical Bento layout (1 flagship full-width, 2 secondary cards).
-8. **NO Standard Linear Transitions:** All movement must use Apple-grade spring physics or cubic-bezier curves (`cubic-bezier(0.32, 0.72, 0, 1)`).
+1. **NO Emojis:** Zero emojis in code, copy, tags, or UI. Use technical icons or clean typography.
+2. **NO Banned Fonts:** Never use `Inter`, `Roboto`, `Arial`, `Times New Roman`, or `Georgia` (including CSS fallback chains).
+3. **NO Three.js / WebGL:** Pure CSS optics + GPU compositor `transform`/`opacity` so low-powered laptops render smoothly.
+4. **NO AI Clichés:** Avoid buzzwords (*"Elevate"*, *"Seamless"*, *"Unleash"*, *"Passionate"*, *"Supercharge"*).
+5. **Hero Inside Monolith:** Centered editorial headline (`"break"` serif accent), concise subtitle, primary `Resume` CTA, quick profile links, and bio statement framed cleanly inside the upper lit monolith.
+6. **Ambient Tinted Depth:** Use multi-layered canvas-tinted shadows and Fresnel edge reflections rather than generic flat drop shadows.
+7. **Balanced Project Layout:** `FeaturedWork` pairs a 2-column security project grid (`HashTrace`, `Wraith`) with a full-width walkthrough card (`Hashnode`), followed by a 4-column `Capabilities` matrix.
+8. **Apple-Grade Motion & Hover:** Every transition uses critically damped springs or `cubic-bezier(0.32, 0.72, 0, 1)` — never linear curves, never unguarded `:hover` highlights on static elements or touch devices.
 
 ---
 
 ## 4. Visual Architecture
 
-### A. The Lighting Model
-- **Fixed Top-Apex Spotlight:** Positioned at `top: 0; left: 50%; transform: translateX(-50%)`. Fixed in viewport. Does not scroll with content.
-- **Lighting Dynamics:** The spotlight casts ambient glow onto the canvas and creates dramatic lighting behind the glass monolith.
-- **Canvas Options (CSS Variable Toggle):**
-  - `--canvas-bg: #000000` (Pure Black)
-  - `--canvas-bg: #09090b` (Deep Obsidian)
-  - Swappable via `data-canvas="black"` vs `data-canvas="obsidian"` attribute on `<html>`.
+### A. The Lighting Model (`Spotlight.jsx`)
+- Fixed top-apex theatrical spotlight (`position: fixed; inset: 0; z-index: 1;`) over pure `#000000` (`--canvas-bg`).
+- Remains off until Act 3 (`stage === 'light'`), then expands downward with a radial wash, >115° conical beam, volumetric light shafts, ceiling hotspot pin, and film-grain dither.
 
-### B. The Monolith Glass Slab
-- Centered container (`max-w-[640px] md:max-w-[700px]`), floating on the canvas.
-- Machined double-bezel edge: outer highlight ring, subtle border gradient, inner inset glow, deep ambient occlusion shadow.
-- Material: High-refraction blur (`backdrop-blur-2xl bg-white/[0.03]`).
+### B. The Monolith Glass Slab (`GlassMonolith.jsx`)
+- Centered container (`max-w-[1200px]`), starting at `pt-[4.75rem]` (mobile), `sm:pt-[5.5rem]`, `md:pt-[32dvh]` (desktop).
+- Rises unlit during Act 2 (`stage === 'slab'`) without `backdrop-filter` or `mask-composite` overlays for locked frame rates; enables `.is-lit` blur (`22px`), fractal crystal scatter, interior caustics, and Double-Fresnel `320dvh` scroll beams in Act 3 (`stage === 'light'`).
 
-### C. The Perched Script Name
-- "Piyush Kumawat" in Playfair Display Italic perched directly across the top border of the glass slab (`translate-y-[-50%]`).
-- Serves as the anchor connecting the fixed apex light cone to the physical glass surface.
+### C. Dual-Plane Perched Signature (`PerchedSignature.jsx`)
+- `Purgatory` WOFF2 (`/fonts/purgatory.woff2`) positioned dynamically on `--sig-rim` via DOM/canvas baseline measurement (`ResizeObserver` + `document.fonts`).
+- Shows `"Piyush"` below `640px` and `"Piyush Kumawat"` at `640px+` (`aria-label="Piyush Kumawat"` preserved).
+- Splits into crisp ink above the glass rim (`z-30`) and blurred frosted descender refraction inside the slab (`z-20`), sinking behind the slab (`z-5`) via `animation-timeline: scroll(root)` (`0px 110px` mobile, `0px 220px` desktop).
+
+### D. 3-Act Entrance & Scroll Handoff (`App.jsx`, `ScrollThresholdCue.jsx`)
+- Sequence after `Purgatory` readiness: `'name'` (`0ms`) → `'slab'` (`+950ms`) → `'light'` (`+1950ms`); jumps directly to `'light'` under `prefers-reduced-motion: reduce`.
+- A `24px` vertical glowing light thread (`ScrollThresholdCue`) sits in the chapter pause below `ProfessionalStatement` and fades out over `0px → 48px` scroll as `Education`–`Contact` emerge cleanly (`18px → 78px` mobile / `24px → 96px` desktop) via `scroll(root)` when scrollable.
+
+### E. Hardware SVG Cursor & Border Catch (`CustomCursor.jsx`)
+- Active only on desktop fine pointers (`(hover: hover) and (pointer: fine)`).
+- Uses native `32×32` inline SVG cursors (`default` bead, `pointer` ring, `text` beam) for `0ms` hardware latency, paired with a batched `rAF` proximity tracker (`95px` radius) driving `1px` card border catch (`::before`) and `120px` inner glass glint (`::after`).
 
 ---
 
 ## 5. Folder & File Structure
 
-```
+```text
 d:\Projects\masti\
-├── .agents/                      # Agent skills (apple-design, motion-framer, etc.)
 ├── public/
-│   ├── fonts/                    # Self-hosted WOFF2 fonts
-│   ├── resume.pdf                # Resume placeholder / actual PDF
-│   └── favicon.svg               # Minimalist monogram favicon
+│   ├── fonts/
+│   │   └── purgatory.woff2             # Self-hosted signature font
+│   ├── favicon.svg                     # Monospace PK monogram icon
+│   ├── resume.pdf                      # CV PDF (disallowed in robots.txt)
+│   ├── robots.txt                      # Search indexing rules for echopiyush.me
+│   └── sitemap.xml                     # Root URL sitemap
 ├── src/
-│   ├── assets/                   # SVG marks, textures
 │   ├── components/
 │   │   ├── layout/
-│   │   │   ├── Spotlight.jsx           # Fixed top-apex theatrical lighting
-│   │   │   ├── GlassMonolith.jsx       # Floating glass slab container
-│   │   │   └── SectionHeader.jsx       # Fading [ 01 // TITLE ] rule
+│   │   │   ├── GlassMonolith.jsx       # Floating slab, 3-act rise & Double-Fresnel bezels
+│   │   │   ├── PerchedSignature.jsx    # Dual-plane Purgatory signature & scroll sink
+│   │   │   ├── ScrollThresholdCue.jsx  # Self-vanishing vertical light thread cue
+│   │   │   └── Spotlight.jsx           # Fixed top-apex 5-layer spotlight optics
 │   │   ├── sections/
-│   │   │   ├── Hero.jsx                # Perched name, headline, primary CTA
-│   │   │   ├── ProfessionalStatement.jsx
-│   │   │   ├── Education.jsx           # University & degree card
-│   │   │   ├── Metrics.jsx             # Monospace telemetry bar
-│   │   │   ├── FeaturedWork.jsx        # Asymmetrical project grid (Hashtrace)
-│   │   │   ├── Research.jsx            # Low-level systems research cards
-│   │   │   ├── Writing.jsx             # Technical articles
-│   │   │   ├── Capabilities.jsx        # 4-column tech matrix
-│   │   │   ├── Certifications.jsx      # Security credentials
-│   │   │   └── Contact.jsx             # Minimalist handles & mail link
+│   │   │   ├── Hero.jsx                # Headline, subtitle, Resume CTA, quick links
+│   │   │   ├── ProfessionalStatement.jsx # Bio sub-card
+│   │   │   ├── Education.jsx           # University & degree top-lit plaque
+│   │   │   ├── FeaturedWork.jsx        # Security project grid + Hashnode walkthrough
+│   │   │   ├── Capabilities.jsx        # 4-column offensive security & tooling matrix
+│   │   │   └── Contact.jsx             # Closing footer, email CTA & platform links
 │   │   └── ui/
-│   │       ├── GlassCard.jsx           # Nested double-bezel sub-card
-│   │       ├── TechTag.jsx             # Monospace pill badge
-│   │       ├── PillButton.jsx          # Outlined tactile button with nested icon
-│   │       └── TiltCard.jsx            # 3D pointer-tracking perspective card
-│   ├── hooks/
-│   │   ├── useMousePosition.js         # Subtle 3D tilt tracking
-│   │   └── useReducedMotion.js         # Accessibility fallback
+│   │       ├── apple-motion.js         # Shared Apple spring presets & gesture variants
+│   │       ├── CustomCursor.jsx        # Hardware SVG cursor toggle & proximity glow
+│   │       ├── Icons.jsx               # Custom GitHub & LinkedIn stroke SVGs
+│   │       ├── LitGlassCard.jsx        # Top-lit smoked glass card (`view()` + spring)
+│   │       ├── PillButton.jsx          # Primary & tactical pill link with icon badge
+│   │       ├── profile-links.js        # Single source for Hero & Contact profile pills
+│   │       └── TechTag.jsx             # Monospace bracketed tag badge
 │   ├── data/
-│   │   └── portfolio-content.js        # Single data source for all text & items
+│   │   └── portfolio-content.js        # Single data source for all copy & URLs
+│   ├── hooks/
+│   │   └── useSpotlightState.js        # Act 3 spotlight state context hook
 │   ├── styles/
-│   │   ├── index.css                   # Tailwind v4 @theme, global styles
-│   │   ├── spotlight.css               # Theatrical cone gradient & blend modes
-│   │   └── glass.css                   # Physical glassmorphism & borders
-│   ├── App.jsx                         # Main container composition
-│   └── main.jsx                        # React root mount
-├── .env.example
+│   │   ├── glass.css                   # Monolith, @layer components, scroll & cursor CSS
+│   │   ├── index.css                   # Tailwind v4 @theme tokens, base & scrollbar rules
+│   │   └── spotlight.css               # Apex beam, conic shafts & grain dither
+│   ├── App.jsx                         # Stage state machine & layout composition
+│   └── main.jsx                        # React 19 root mount
 ├── .gitignore
-├── DESIGN.md                           # Design token specification
+├── .oxlintrc.json                      # Oxlint config (`react`, `oxc`)
+├── DESIGN.md                           # Visual & motion token specification
 ├── PROJECT_BIBLE.md                    # This document
-├── index.html
+├── README.md                           # Setup, scripts & project overview
+├── index.html                          # Preload, Google Fonts, canonical & OG tags
 ├── package.json
 └── vite.config.js
 ```
@@ -123,26 +126,27 @@ d:\Projects\masti\
 
 ## 6. Code Style & Engineering Rules
 
-1. **One Concern per File:** Separate data (`portfolio-content.js`), layout primitives, and section views.
-2. **File Size Target:** Under 250 lines per file.
-3. **Naming Conventions:**
+1. **One Concern per File:** Separate content data (`portfolio-content.js`), layout choreography, sections, and reusable UI primitives.
+2. **Naming Conventions:**
    - React components: `PascalCase.jsx`
    - Hooks: `useCamelCase.js`
    - Utilities, styles, data: `kebab-case.js` or `kebab-case.css`
-4. **Motion Parameters:**
-   - Default spring: `{ stiffness: 100, damping: 20, mass: 1 }`
-   - Hover scale: `1.015` to `1.02`
-   - Active tap scale: `0.98`
-   - Animate ONLY `transform` and `opacity` for 120fps hardware acceleration.
-5. **Accessibility:**
-   - Interactive touch targets ≥ 44px (`min-h-[44px] min-w-[44px]`).
-   - Check `useReducedMotion()` to disable physical transforms for motion-sensitive users.
-   - Semantic HTML tags (`<header>`, `<main>`, `<section>`, `<nav>`, `<footer>`).
+3. **Motion Parameters (`apple-motion.js`):**
+   - Interactive spring: `{ type: 'spring', stiffness: 420, damping: 36, mass: 0.8 }`
+   - Section reveal spring: `{ type: 'spring', stiffness: 320, damping: 34, mass: 0.9 }`
+   - Pill hover/tap scale: `1.02` / `0.965`; card hover lift / tap scale: `y: -2` / `0.988`; arrow micro-nudge synced via Framer Motion variants.
+   - Animate ONLY `transform` and `opacity` (never CSS `width`, `height`, or `transition: all` against springs).
+4. **Accessibility & Device Parity:**
+   - Interactive touch targets `>= 44px` on touch viewports (`min-h-[44px]`), `touch-action: manipulation` on `a, button`.
+   - `focus-visible` ring (`ring-1 ring-white/40` / `white/35`) on all interactive controls.
+   - Guard all motion with `useReducedMotion()`, `@media (prefers-reduced-motion: reduce)`, `@media (prefers-reduced-transparency: reduce)`, and `@media (hover: hover) and (pointer: fine)`.
+   - Semantic HTML landmarks (`<header>`, `<main>`, `<section>`, `<nav>`, `<footer>`) with `sr-only` `<h2>` hierarchy (`h1 → h2 → h3`) and WCAG AA contrast (`>= 4.5:1`).
 
 ---
 
-## 7. Git & Commit Guidelines
+## 7. Git & Verification Guidelines
 
-- Conventional commit format: `feat:`, `fix:`, `style:`, `refactor:`, `chore:`.
-- `.env` in `.gitignore`.
+- Conventional commit format: `feat:`, `fix:`, `style:`, `refactor:`, `chore:`, `docs:`.
+- `.env*`, `node_modules`, `dist`, and `.agents` stay ignored in `.gitignore`.
 - Dead code deleted immediately; never commented out.
+- Verify every change with `npm run lint` (`0` warnings, `0` errors) and `npm run build`.
