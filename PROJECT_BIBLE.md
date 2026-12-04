@@ -52,12 +52,12 @@
 
 ### B. The Monolith Glass Slab (`GlassMonolith.jsx`)
 - Centered container (`max-w-[1200px]`), starting at `pt-[4.75rem]` (mobile), `sm:pt-[5.5rem]`, `md:pt-[32dvh]` (desktop).
-- Rises unlit during Act 2 (`stage === 'slab'`) without `backdrop-filter` or `mask-composite` overlays for locked frame rates; enables `.is-lit` blur (`22px`), fractal crystal scatter, interior caustics, and Double-Fresnel `320dvh` scroll beams in Act 3 (`stage === 'light'`).
+- Rises unlit during Act 2 (`stage === 'slab'`) after silent pre-mount during Acts 0–1 without `backdrop-filter` or `mask-composite` overlays for locked frame rates; enables a bounded `360px` upper frosted prism (`.glass-monolith-frost`, `6px` blur), fractal crystal scatter, interior caustics, and Double-Fresnel `320dvh` scroll beams in Act 3 (`stage === 'light'`).
 
 ### C. Dual-Plane Perched Signature (`PerchedSignature.jsx`)
 - `Purgatory` WOFF2 (`/fonts/purgatory.woff2`) positioned dynamically on `--sig-rim` via DOM/canvas baseline measurement (`ResizeObserver` + `document.fonts`).
 - Shows `"Piyush"` below `640px` and `"Piyush Kumawat"` at `640px+` (`aria-label="Piyush Kumawat"` preserved).
-- Splits into crisp ink above the glass rim (`z-30`) and blurred frosted descender refraction inside the slab (`z-20`), sinking behind the slab (`z-5`) via `animation-timeline: scroll(root)` (`0px 110px` mobile, `0px 220px` desktop).
+- Splits via fixed rim-clip containers between crisp upper ink (`z-30` above rim) and a permanent behind-slab frosted plane (`z-5` behind `z-10`), gliding down through `.glass-monolith-frost` via `animation-timeline: scroll(root)` (`0% 110px` mobile, `0% 180px` desktop) with an `rAF` `--sig-scroll` fallback.
 
 ### D. 3-Act Entrance & Scroll Handoff (`App.jsx`, `ScrollThresholdCue.jsx`)
 - Sequence after `Purgatory` readiness: `'name'` (`0ms`) → `'slab'` (`+950ms`) → `'light'` (`+1950ms`); jumps directly to `'light'` under `prefers-reduced-motion: reduce`.

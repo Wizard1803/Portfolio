@@ -37,11 +37,11 @@ export default function CustomCursor() {
     let pointerY = -200;
     let hasMoved = false;
     let cachedCards = [];
-    let rectRafId = null;
+    let rectsDirty = true;
     let glowRafId = null;
 
     const syncCardRects = () => {
-      rectRafId = null;
+      rectsDirty = false;
       const cards = document.querySelectorAll('.glass-sub-card, .glass-sub-card-lit');
       cachedCards = Array.from(cards, (card) => ({
         card,
@@ -49,15 +49,11 @@ export default function CustomCursor() {
       }));
     };
 
-    const scheduleRectSync = () => {
-      if (rectRafId === null) {
-        rectRafId = requestAnimationFrame(syncCardRects);
-      }
-    };
-
     const applyCardGlow = () => {
       glowRafId = null;
-      if (!hasMoved || shouldReduceMotion || !cachedCards.length) return;
+      if (!hasMoved || shouldReduceMotion) return;
+      if (rectsDirty) syncCardRects();
+      if (!cachedCards.length) return;
 
       for (const { card, rect } of cachedCards) {
         const dx = Math.max(rect.left - pointerX, 0, pointerX - rect.right);
@@ -83,6 +79,11 @@ export default function CustomCursor() {
       }
     };
 
+    const markRectsDirty = () => {
+      rectsDirty = true;
+      if (hasMoved) scheduleGlowSync();
+    };
+
     const clearAllGlow = () => {
       for (const { card } of cachedCards) {
         if (card.dataset.glowActive === '1') {
@@ -92,15 +93,13 @@ export default function CustomCursor() {
       }
     };
 
-    syncCardRects();
-
     const mutationObserver = typeof MutationObserver !== 'undefined'
-      ? new MutationObserver(scheduleRectSync)
+      ? new MutationObserver(markRectsDirty)
       : null;
     mutationObserver?.observe(document.body, { childList: true, subtree: true });
 
     const resizeObserver = typeof ResizeObserver !== 'undefined'
-      ? new ResizeObserver(scheduleRectSync)
+      ? new ResizeObserver(markRectsDirty)
       : null;
     resizeObserver?.observe(document.documentElement);
 
@@ -109,7 +108,6 @@ export default function CustomCursor() {
       pointerX = e.clientX;
       pointerY = e.clientY;
       hasMoved = true;
-      if (!cachedCards.length) syncCardRects();
       scheduleGlowSync();
     };
 
@@ -119,26 +117,27 @@ export default function CustomCursor() {
     };
 
     const handleScroll = () => {
-      syncCardRects();
+      rectsDirty = true;
       if (hasMoved) scheduleGlowSync();
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', scheduleRectSync, { passive: true });
+    window.addEventListener('resize', markRectsDirty, { passive: true });
+    window.addEventListener('portfolio:layout-settled', markRectsDirty);
     document.addEventListener('mouseleave', handleHide);
     window.addEventListener('blur', handleHide);
 
     return () => {
       root.classList.remove('has-custom-cursor');
-      if (rectRafId !== null) cancelAnimationFrame(rectRafId);
       if (glowRafId !== null) cancelAnimationFrame(glowRafId);
       mutationObserver?.disconnect();
       resizeObserver?.disconnect();
       clearAllGlow();
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', scheduleRectSync);
+      window.removeEventListener('resize', markRectsDirty);
+      window.removeEventListener('portfolio:layout-settled', markRectsDirty);
       document.removeEventListener('mouseleave', handleHide);
       window.removeEventListener('blur', handleHide);
     };

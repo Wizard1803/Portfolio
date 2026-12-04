@@ -27,10 +27,19 @@
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
 }
 
-/* Enable backdrop refraction only once the slab settles & Act 3 spotlight switches on */
-.glass-monolith-slab.is-lit {
-  backdrop-filter: blur(22px) saturate(145%) brightness(1.04);
-  -webkit-backdrop-filter: blur(22px) saturate(145%) brightness(1.04);
+/* Bounded upper frosted prism so scroll-sunk typography blurs through glass without dragging full-page backdrop-filter on lower scroll */
+.glass-monolith-frost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(360px, 100%);
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  backdrop-filter: blur(6px) brightness(1.03);
+  transform: translateZ(0);
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* Static top-to-nothing fallback gradient (used when scroll-timeline is unavailable) */
@@ -173,14 +182,14 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  opacity: 0.035;
+  opacity: 0.024;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  mix-blend-mode: screen;
   pointer-events: none;
   z-index: 1;
 }
 
 @layer components {
+
   /* Nested Smoked Glass Sub-Cards: borders fade smoothly top -> sides -> zero at bottom */
   .glass-sub-card,
   .glass-sub-card-lit {
@@ -208,6 +217,7 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
+
     a.glass-sub-card:hover,
     a.glass-sub-card-lit:hover {
       filter: brightness(1.12);
@@ -348,59 +358,81 @@
   }
 }
 
-@keyframes signature-scroll-recede-mobile {
+@keyframes signature-scroll-recede-ink-mobile {
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
-  45% {
+
+  55% {
     opacity: 0.62;
-    transform: translate3d(0, 49.5px, 0) scale(0.90);
+    transform: translate3d(0, 42px, 0) scale(0.92);
   }
-  80% {
-    opacity: 0.18;
-    transform: translate3d(0, 88px, 0) scale(0.81);
-  }
+
   100% {
     opacity: 0;
-    transform: translate3d(0, 110px, 0) scale(0.76);
+    transform: translate3d(0, 74px, 0) scale(0.86);
   }
 }
 
-@keyframes signature-scroll-recede-desktop {
+@keyframes signature-scroll-recede-ink-desktop {
   0% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
-  45% {
+
+  55% {
     opacity: 0.62;
-    transform: translate3d(0, 99px, 0) scale(0.90);
+    transform: translate3d(0, 62px, 0) scale(0.91);
   }
-  80% {
-    opacity: 0.18;
-    transform: translate3d(0, 176px, 0) scale(0.81);
-  }
+
   100% {
     opacity: 0;
-    transform: translate3d(0, 220px, 0) scale(0.76);
+    transform: translate3d(0, 110px, 0) scale(0.84);
   }
 }
 
-@keyframes signature-sink-behind-ink {
-  0%, 2% {
-    z-index: 30;
+@keyframes signature-scroll-recede-refraction-mobile {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
-  3%, 100% {
-    z-index: 5;
+
+  30% {
+    opacity: 1;
+    transform: translate3d(0, 22px, 0) scale(0.96);
+  }
+
+  70% {
+    opacity: 0.45;
+    transform: translate3d(0, 52px, 0) scale(0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 74px, 0) scale(0.86);
   }
 }
 
-@keyframes signature-sink-behind-refraction {
-  0%, 2% {
-    z-index: 20;
+@keyframes signature-scroll-recede-refraction-desktop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
-  3%, 100% {
-    z-index: 5;
+
+  30% {
+    opacity: 1;
+    transform: translate3d(0, 34px, 0) scale(0.95);
+  }
+
+  70% {
+    opacity: 0.42;
+    transform: translate3d(0, 78px, 0) scale(0.88);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 110px, 0) scale(0.84);
   }
 }
 
@@ -408,6 +440,7 @@
   from {
     opacity: 1;
   }
+
   to {
     opacity: 0;
   }
@@ -418,6 +451,16 @@
 }
 
 @supports (animation-timeline: view()) {
+  .glass-card-scroll-beam {
+    opacity: 1;
+    will-change: opacity;
+    animation: card-spotlight-catch linear both;
+    animation-timeline: view();
+    animation-range: entry 1% exit 99%;
+  }
+}
+
+@supports (animation-timeline: scroll(root)) {
   .glass-light-bezel {
     background: rgba(255, 255, 255, 0.02);
   }
@@ -433,43 +476,64 @@
     animation-timeline: scroll(root);
   }
 
-  .glass-card-scroll-beam {
-    opacity: 1;
-    will-change: opacity;
-    animation: card-spotlight-catch linear both;
-    animation-timeline: view();
-    animation-range: entry 0% exit 100%;
-  }
-
-  .perched-anchor-ink {
-    animation: signature-sink-behind-ink linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0px 110px;
-  }
-
-  .perched-anchor-refraction {
-    animation: signature-sink-behind-refraction linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0px 110px;
-  }
-
-  .perched-scroll-recede {
+  .perched-scroll-recede-ink,
+  .perched-scroll-recede-refraction {
     transform-origin: 50% 55%;
     will-change: transform, opacity;
-    animation: signature-scroll-recede-mobile linear both;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
     animation-timeline: scroll(root);
-    animation-range: 0px 110px;
+    animation-range: 0% 110px;
+  }
+
+  .perched-scroll-recede-ink {
+    animation-name: signature-scroll-recede-ink-mobile;
+  }
+
+  .perched-scroll-recede-refraction {
+    animation-name: signature-scroll-recede-refraction-mobile;
   }
 
   @media (min-width: 768px) {
-    .perched-anchor-ink,
-    .perched-anchor-refraction,
-    .perched-scroll-recede {
-      animation-range: 0px 220px;
+
+    .perched-scroll-recede-ink,
+    .perched-scroll-recede-refraction {
+      animation-range: 0% 180px;
     }
 
-    .perched-scroll-recede {
-      animation-name: signature-scroll-recede-desktop;
+    .perched-scroll-recede-ink {
+      animation-name: signature-scroll-recede-ink-desktop;
+    }
+
+    .perched-scroll-recede-refraction {
+      animation-name: signature-scroll-recede-refraction-desktop;
+    }
+  }
+}
+
+@supports not (animation-timeline: scroll(root)) {
+
+  .perched-scroll-recede-ink,
+  .perched-scroll-recede-refraction {
+    transform-origin: 50% 55%;
+    will-change: transform, opacity;
+  }
+
+  .perched-scroll-recede-ink {
+    transform: translate3d(0, calc(var(--sig-scroll, 0) * var(--sig-sink-y, 74px)), 0) scale(calc(1 - var(--sig-scroll, 0) * 0.14));
+    opacity: calc(1 - var(--sig-scroll, 0));
+  }
+
+  .perched-scroll-recede-refraction {
+    transform: translate3d(0, calc(var(--sig-scroll, 0) * var(--sig-sink-y, 74px)), 0) scale(calc(1 - var(--sig-scroll, 0) * 0.14));
+    opacity: calc(1 - var(--sig-scroll, 0) * var(--sig-scroll, 0));
+  }
+
+  @media (min-width: 768px) {
+
+    .perched-scroll-recede-ink,
+    .perched-scroll-recede-refraction {
+      --sig-sink-y: 110px;
     }
   }
 }
@@ -488,9 +552,7 @@
 
   .glass-light-bezel-beam,
   .glass-liquid-inner-beam,
-  .glass-card-scroll-beam,
-  .perched-anchor-ink,
-  .perched-anchor-refraction {
+  .glass-card-scroll-beam {
     animation: none;
   }
 
@@ -512,14 +574,25 @@
     opacity: 0.85;
   }
 
-  @supports (animation-timeline: view()) {
-    .perched-scroll-recede {
+  @supports (animation-timeline: scroll(root)) {
+
+    .perched-scroll-recede-ink,
+    .perched-scroll-recede-refraction {
       animation-name: signature-scroll-fade;
+    }
+  }
+
+  @supports not (animation-timeline: scroll(root)) {
+
+    .perched-scroll-recede-ink,
+    .perched-scroll-recede-refraction {
+      transform: none;
     }
   }
 }
 
 @layer components {
+
   /* Frosted Tech Tag Badge */
   .tech-pill-badge {
     font-family: var(--font-mono);
@@ -647,25 +720,35 @@
     drop-shadow(0 2px 3px rgba(0, 0, 0, 0.94)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.30));
 }
 
+/* Fixed rim-anchored clips: keep split razor-locked at glass ledge while text glides behind frost */
+.perched-rim-clip-above {
+  clip-path: inset(-220% -60% calc(100% - var(--sig-rim, 84%)) -60%);
+}
+
+.perched-rim-clip-below {
+  clip-path: inset(var(--sig-rim, 84%) -60% -320% -60%);
+}
+
 /* Plane 1: Crisp luminous letters sitting completely ON TOP of the glass rim */
 .perched-script-name {
   color: #FFFFFF;
-  clip-path: inset(-220% -60% calc(100% - var(--sig-rim, 84%)) -60%);
   user-select: none;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Plane 2: Frosted glass-refracted descender (blur & opacity animated on slab arrival) */
+/* Plane 2: Frosted glass-refracted body & descender (opacity cross-faded with zero shader animation) */
 .perched-refraction-wrap {
-  will-change: opacity, filter, transform;
+  will-change: opacity, transform;
 }
 
-/* Plane 2: Frosted glass-refracted descender (y tail) softly blurred inside upper slab */
+.perched-refraction-frosted {
+  filter: blur(1px) drop-shadow(0 0 4px rgba(255, 255, 255, 0.35));
+}
+
 .perched-script-refraction {
-  color: rgba(255, 255, 255, 0.86);
-  clip-path: inset(var(--sig-rim, 84%) -60% -240% -60%);
+  color: rgba(255, 255, 255, 0.88);
   user-select: none;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
@@ -684,12 +767,15 @@
     transform: translate3d(0, 0, 0);
     opacity: 0;
   }
+
   18% {
     opacity: 1;
   }
+
   82% {
     opacity: 1;
   }
+
   100% {
     transform: translate3d(0, 40px, 0);
     opacity: 0;
@@ -701,6 +787,7 @@
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
+
   to {
     opacity: 0;
     transform: translate3d(0, 6px, 0);
@@ -711,6 +798,7 @@
   from {
     opacity: 1;
   }
+
   to {
     opacity: 0;
   }
@@ -721,6 +809,7 @@
     opacity: 0;
     transform: translate3d(0, 14px, 0) scale(0.985);
   }
+
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -732,12 +821,10 @@
   width: 1px;
   height: 24px;
   overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.28) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 100%);
 }
 
 .scroll-cue-bead {
@@ -746,12 +833,10 @@
   right: 0;
   top: -12px;
   height: 12px;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.95) 55%,
-    transparent 100%
-  );
+  background: linear-gradient(180deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.95) 55%,
+      transparent 100%);
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
   will-change: transform, opacity;
   animation: scroll-bead-drop 2.4s cubic-bezier(0.32, 0.72, 0, 1) infinite;
@@ -825,12 +910,10 @@
     inset: -1px;
     border-radius: inherit;
     padding: 1px;
-    background: radial-gradient(
-      140px circle at var(--mx, -200px) var(--my, -200px),
-      rgba(255, 255, 255, 0.62) 0%,
-      rgba(255, 255, 255, 0.16) 44%,
-      transparent 74%
-    );
+    background: radial-gradient(140px circle at var(--mx, -200px) var(--my, -200px),
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.16) 44%,
+        transparent 74%);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -847,12 +930,10 @@
     inset: 0;
     border-radius: inherit;
     clip-path: inset(0 round 1.125rem);
-    background: radial-gradient(
-      120px circle at var(--mx, -200px) var(--my, -200px),
-      rgba(255, 255, 255, 0.068) 0%,
-      rgba(255, 255, 255, 0.018) 48%,
-      transparent 76%
-    );
+    background: radial-gradient(120px circle at var(--mx, -200px) var(--my, -200px),
+        rgba(255, 255, 255, 0.068) 0%,
+        rgba(255, 255, 255, 0.018) 48%,
+        transparent 76%);
     opacity: var(--glow, 0);
     pointer-events: none;
     z-index: -1;
@@ -860,6 +941,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .glass-sub-card::before,
   .glass-sub-card-lit::before,
   .glass-sub-card::after,
@@ -870,12 +952,14 @@
 
 /* Reduced Transparency Accessibility Guardrail */
 @media (prefers-reduced-transparency: reduce) {
+  .glass-monolith-frost {
+    display: none;
+  }
 
   .glass-monolith-slab,
   .glass-sub-card,
   .glass-sub-card-lit {
     backdrop-filter: none;
-    -webkit-backdrop-filter: none;
     background: #111114;
   }
 }

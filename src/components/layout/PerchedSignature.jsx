@@ -110,48 +110,46 @@ export default function PerchedSignature({
     return (
       <div
         aria-hidden="true"
-        className={`${anchorClasses} perched-anchor-refraction -top-[1px] z-20`}
+        className={`${anchorClasses} -top-[1px] z-[5]`}
       >
         <motion.div
           className="perched-refraction-wrap"
-          initial={
-            shouldReduceMotion
-              ? { opacity: 0 }
-              : {
-                  opacity: 0,
-                  scale: 0.93,
-                  filter: 'blur(0px) drop-shadow(0 0 0px rgba(255,255,255,0))',
-                }
-          }
+          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.93 }}
           animate={
             !isVisible
               ? { opacity: 0 }
-              : shouldReduceMotion
-                ? { opacity: 0.54 }
-                : {
-                    opacity: isSlabOrLight ? 0.54 : 0.86,
-                    scale: 1,
-                    filter: isSlabOrLight
-                      ? 'blur(2.4px) drop-shadow(0 0 10px rgba(255,255,255,0.52))'
-                      : 'blur(0px) drop-shadow(0 0 0px rgba(255,255,255,0))',
-                  }
+              : { opacity: 1, scale: 1 }
           }
-          transition={
-            shouldReduceMotion
-              ? { duration: 0.25 }
-              : isSlabOrLight
-                ? {
-                    opacity: { duration: 0.42, delay: 0.58, ease: 'easeOut' },
-                    filter: { duration: 0.42, delay: 0.58, ease: [0.22, 1, 0.36, 1] },
-                    scale: { duration: 0.65 },
-                  }
-                : { duration: 0.65, ease: [0.22, 1, 0.36, 1] }
-          }
+          transition={{ duration: shouldReduceMotion ? 0.25 : 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="perched-scroll-recede">
-            <span className="perched-script-refraction block font-normal text-center leading-none tracking-normal whitespace-nowrap">
-              <ResponsiveSignatureText />
-            </span>
+          <div className="perched-rim-clip-below">
+            <div className="perched-scroll-recede-refraction relative">
+              {/* Crisp descender shown during Act 1 before slab rises, fading cleanly via opacity */}
+              <motion.span
+                className="perched-script-refraction block font-normal text-center leading-none tracking-normal whitespace-nowrap"
+                initial={{ opacity: 0.86 }}
+                animate={{ opacity: isSlabOrLight && !shouldReduceMotion ? 0 : 0.86 }}
+                transition={
+                  shouldReduceMotion
+                    ? { duration: 0.25 }
+                    : { duration: 0.42, delay: isSlabOrLight ? 0.58 : 0, ease: 'easeOut' }
+                }
+              >
+                <ResponsiveSignatureText />
+              </motion.span>
+
+              {/* Static pre-blurred behind-glass layer revealed via GPU opacity (zero filter shader interpolation) */}
+              {!shouldReduceMotion && (
+                <motion.span
+                  className="perched-script-refraction perched-refraction-frosted absolute inset-0 block font-normal text-center leading-none tracking-normal whitespace-nowrap"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: isSlabOrLight ? 0.72 : 0 }}
+                  transition={{ duration: 0.42, delay: isSlabOrLight ? 0.58 : 0, ease: 'easeOut' }}
+                >
+                  <ResponsiveSignatureText />
+                </motion.span>
+              )}
+            </div>
           </div>
         </motion.div>
       </div>
@@ -159,7 +157,7 @@ export default function PerchedSignature({
   }
 
   return (
-    <div className={`${anchorClasses} perched-anchor-ink -top-[1px] z-30`}>
+    <div className={`${anchorClasses} -top-[1px] z-30`}>
       <motion.div
         className="perched-ink-wrap"
         initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.93 }}
@@ -172,19 +170,21 @@ export default function PerchedSignature({
         }
         transition={{ duration: shouldReduceMotion ? 0.25 : 0.65, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="perched-scroll-recede">
-          <h1
-            ref={textRef}
-            aria-label={personalInfo.perchedName}
-            className="perched-script-name font-normal text-center leading-none tracking-normal whitespace-nowrap"
-          >
-            <ResponsiveSignatureText />
-            <span
-              ref={baselineRef}
-              aria-hidden="true"
-              style={{ display: 'inline-block', width: 0, height: 0, verticalAlign: 'baseline' }}
-            />
-          </h1>
+        <div className="perched-rim-clip-above">
+          <div className="perched-scroll-recede-ink">
+            <h1
+              ref={textRef}
+              aria-label={personalInfo.perchedName}
+              className="perched-script-name font-normal text-center leading-none tracking-normal whitespace-nowrap"
+            >
+              <ResponsiveSignatureText />
+              <span
+                ref={baselineRef}
+                aria-hidden="true"
+                style={{ display: 'inline-block', width: 0, height: 0, verticalAlign: 'baseline' }}
+              />
+            </h1>
+          </div>
         </div>
       </motion.div>
     </div>
