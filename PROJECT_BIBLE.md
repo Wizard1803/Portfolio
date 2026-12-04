@@ -76,6 +76,7 @@ d:\Projects\masti\
 ├── public/
 │   ├── fonts/
 │   │   └── purgatory.woff2             # Self-hosted signature font
+│   ├── _headers                        # Cloudflare Pages security & cache headers
 │   ├── favicon.svg                     # Monospace PK monogram icon
 │   ├── resume.pdf                      # CV PDF (disallowed in robots.txt)
 │   ├── robots.txt                      # Search indexing rules for echopiyush.me
@@ -113,6 +114,7 @@ d:\Projects\masti\
 │   ├── App.jsx                         # Stage state machine & layout composition
 │   └── main.jsx                        # React 19 root mount
 ├── .gitignore
+├── .node-version                       # Pins Node 22.12.0 for Vite 8 builds (Cloudflare Pages)
 ├── .oxlintrc.json                      # Oxlint config (`react`, `oxc`)
 ├── DESIGN.md                           # Visual & motion token specification
 ├── PROJECT_BIBLE.md                    # This document

@@ -40,8 +40,13 @@ npm install
 
 ---
 
-## Deployment
+## Deployment (Cloudflare Pages)
 
-Run `npm run lint && npm run build` and deploy the generated `dist/` folder to any static host (e.g., Vercel or Cloudflare Pages)
+- **Build command:** `npm run build`
+- **Build output directory:** `dist`
+- **Node version:** Pinned via [`.node-version`](.node-version) (`22.12.0`, matching Vite 8's `>=22.12.0` requirement)
+- **Headers:** [`public/_headers`](public/_headers) is copied to `dist/_headers` and configures CSP, HSTS, `X-Frame-Options`, `X-Content-Type-Options`, cache headers, and `X-Robots-Tag: noindex, nofollow` on `/resume.pdf`
+
+Run `npm run lint && npm run build` before deploying `dist/`.
 
 For full architectural rules and visual tokens, see [PROJECT_BIBLE.md](PROJECT_BIBLE.md) and [DESIGN.md](DESIGN.md).
