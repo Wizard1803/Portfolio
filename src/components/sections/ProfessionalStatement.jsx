@@ -1,23 +1,15 @@
 import React from 'react';
-import SectionHeader from '../layout/SectionHeader';
 import { personalInfo } from '../../data/portfolio-content';
 
 /**
  * Professional Statement Section
- * Encodes the engineering philosophy, focus on resilience, and security methodology.
+ * Focused centered sub-card inside the wide monolith closing the opening viewport cleanly before Education.
  */
 export default function ProfessionalStatement() {
   return (
-    <section className="relative">
-      <SectionHeader number="01" title="STATEMENT" />
-
-      <div className="space-y-4 text-zinc-300 text-sm sm:text-[15px] leading-relaxed">
-        <p>
-          I approach computing from the silicon upward. Security is not an afterthought or an external compliance checkbox—it is a direct byproduct of sound architectural fundamentals, memory guarantees, and strict interface boundaries.
-        </p>
-        <p className="text-zinc-400">
-          My primary research centers on constructing lightweight telemetry agents, dissecting modern binary exploitation vectors, and implementing zero-trust cryptographic protocols that sustain high-throughput data pipelines without degrading latency.
-        </p>
+    <section className="relative max-w-[760px] mx-auto">
+      <div className="glass-sub-card px-5 sm:px-9 py-[clamp(1.1rem,2.6dvh,1.65rem)] text-zinc-300 text-[clamp(0.875rem,1.85dvh,1.02rem)] leading-[1.6] text-center">
+        <p>{personalInfo.bio}</p>
       </div>
     </section>
   );

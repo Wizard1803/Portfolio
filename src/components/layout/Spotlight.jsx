@@ -1,24 +1,38 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 /**
  * Fixed Top-Apex Spotlight Component
- * Emits a theatrical overhead lighting cone fixed at the top of the viewport.
- * Remains completely stationary during page scrolling.
+ * Remains completely off until stage === 'light', then turns on downward from ceiling apex.
  */
-export default function Spotlight() {
+export default function Spotlight({ active = false }) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (!active) return null;
+
   return (
-    <div className="spotlight-container" aria-hidden="true">
-      {/* 1. Intense specular source pinpoint at ceiling apex */}
-      <div className="spotlight-source-pin" />
-
-      {/* 2. Directional volumetric light beam cone */}
-      <div className="spotlight-conical-beam" />
-
-      {/* 3. Primary wide ambient beam */}
+    <motion.div
+      className="spotlight-container"
+      style={{ transformOrigin: '50% 0%' }}
+      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scaleY: 0.88, scaleX: 0.94 }}
+      animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scaleY: 1, scaleX: 1 }}
+      transition={{ duration: shouldReduceMotion ? 0.25 : 0.9, ease: [0.22, 1, 0.36, 1] }}
+      aria-hidden="true"
+    >
+      {/* 1. Overhead obsidian sky wash tapering down to pure black */}
       <div className="spotlight-apex-beam" />
 
-      {/* 4. Secondary focal haze */}
-      <div className="spotlight-focal-cone" />
-    </div>
+      {/* 2. Continuous expanding conical beam */}
+      <div className="spotlight-conical-beam" />
+
+      {/* 3. Subtle volumetric optical light shafts */}
+      <div className="spotlight-rays" />
+
+      {/* 4. Tight ceiling entrance fixture hotspot */}
+      <div className="spotlight-source-pin" />
+
+      {/* 5. Fixed optical film-grain dither preventing gradient banding */}
+      <div className="spotlight-grain" />
+    </motion.div>
   );
 }

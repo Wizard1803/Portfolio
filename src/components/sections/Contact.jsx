@@ -1,92 +1,60 @@
+import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Mail, ArrowUpRight } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '../ui/Icons';
-import SectionHeader from '../layout/SectionHeader';
 import PillButton from '../ui/PillButton';
-import { contactLinks, personalInfo } from '../../data/portfolio-content';
+import { getAppleArrowProps, getAppleInteractiveProps } from '../ui/apple-motion';
+import { getProfileLinks } from '../ui/profile-links';
+import { contactContent, contactLinks, personalInfo } from '../../data/portfolio-content';
+
+const CONTACT_PROFILES = getProfileLinks('contact');
 
 /**
  * Contact & Verification Section
- * Minimalist handles, direct secure email touchpoint, and footer verification.
+ * Compact closing footer integrated seamlessly at the monolith base.
  */
-export default function Contact({ currentTheme, onToggleTheme }) {
-  return (
-    <section id="contact" className="relative pt-2">
-      <SectionHeader number="08" title="CONTACT & TELEMETRY" />
+export default function Contact() {
+  const shouldReduceMotion = useReducedMotion();
+  const pillMotion = getAppleInteractiveProps(shouldReduceMotion);
+  const arrowMotion = getAppleArrowProps(shouldReduceMotion);
 
-      <div className="space-y-6">
-        <p className="text-zinc-400 text-sm leading-relaxed max-w-[500px]">
-          Always interested in collaborating on low-level security research, binary analysis frameworks, or high-throughput systems.
+  return (
+    <footer id="contact" className="relative max-w-[920px] mx-auto pt-4 border-t border-white/[0.08] space-y-3.5">
+      <div className="space-y-3">
+        <p className="text-zinc-400 text-xs leading-relaxed max-w-[540px]">
+          {contactContent.pitch}
         </p>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <PillButton
-            href={contactLinks.email}
-            icon={Mail}
-          >
-            Send Secure Email
+        <nav aria-label="Contact and profile links" className="flex flex-wrap items-center gap-2">
+          <PillButton href={contactLinks.email} icon={Mail}>
+            {contactContent.ctaLabel}
           </PillButton>
 
-          <a
-            href={contactLinks.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="tactical-pill-btn flex items-center gap-2 text-zinc-300 hover:text-white"
-            aria-label="GitHub Profile"
-          >
-            <GithubIcon size={15} />
-            <span>GitHub</span>
-            <ArrowUpRight size={13} className="text-zinc-500" />
-          </a>
-
-          <a
-            href={contactLinks.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="tactical-pill-btn flex items-center gap-2 text-zinc-300 hover:text-white"
-            aria-label="LinkedIn Profile"
-          >
-            <LinkedinIcon size={15} />
-            <span>LinkedIn</span>
-            <ArrowUpRight size={13} className="text-zinc-500" />
-          </a>
-        </div>
-
-        {/* Minimalist Engineered Footer */}
-        <div className="pt-10 mt-10 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-zinc-500">
-          <div className="flex items-center gap-2">
-            <span>© {new Date().getFullYear()} {personalInfo.name}</span>
-            <span>//</span>
-            <span className="text-zinc-600">ALL SYSTEMS NOMINAL</span>
-          </div>
-
-          {/* Canvas Variant Live Toggle Switch */}
-          <div className="flex items-center gap-2 bg-black/60 border border-white/10 rounded-full px-2 py-1 text-[11px]">
-            <span className="text-zinc-500 pl-1">CANVAS:</span>
-            <button
-              type="button"
-              onClick={() => onToggleTheme('black')}
-              className={`px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
-                currentTheme === 'black'
-                  ? 'bg-white/15 text-white font-medium border border-white/20'
-                  : 'text-zinc-500 hover:text-zinc-300'
-              }`}
+          {CONTACT_PROFILES.map(({ label, ariaLabel, href, icon: Icon }) => (
+            <motion.a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group tactical-pill-btn gap-1.5 text-zinc-300 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
+              aria-label={ariaLabel}
+              {...pillMotion}
             >
-              Pure Black
-            </button>
-            <button
-              type="button"
-              onClick={() => onToggleTheme('obsidian')}
-              className={`px-2 py-0.5 rounded-full transition-colors cursor-pointer ${
-                currentTheme === 'obsidian'
-                  ? 'bg-white/15 text-white font-medium border border-white/20'
-                  : 'text-zinc-500 hover:text-zinc-300'
-              }`}
-            >
-              Deep Obsidian
-            </button>
-          </div>
-        </div>
+              <Icon size={14} strokeWidth={1.5} className="shrink-0" />
+              <span>{label}</span>
+              <motion.span className="inline-flex shrink-0" {...arrowMotion}>
+                <ArrowUpRight
+                  size={12}
+                  className="text-zinc-400 group-hover:text-white transition-colors duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]"
+                />
+              </motion.span>
+            </motion.a>
+          ))}
+        </nav>
       </div>
-    </section>
+
+      <div className="text-[11px] font-mono text-zinc-400 pt-2 border-t border-white/[0.05]">
+        <span>© {new Date().getFullYear()} {personalInfo.name}</span>
+      </div>
+    </footer>
   );
 }

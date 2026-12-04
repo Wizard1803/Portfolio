@@ -1,89 +1,103 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Spotlight from './components/layout/Spotlight';
 import GlassMonolith from './components/layout/GlassMonolith';
+import ScrollThresholdCue from './components/layout/ScrollThresholdCue';
 import Hero from './components/sections/Hero';
 import ProfessionalStatement from './components/sections/ProfessionalStatement';
 import Education from './components/sections/Education';
-import Metrics from './components/sections/Metrics';
 import FeaturedWork from './components/sections/FeaturedWork';
-import Research from './components/sections/Research';
 import Capabilities from './components/sections/Capabilities';
-import Certifications from './components/sections/Certifications';
 import Contact from './components/sections/Contact';
+import { APPLE_REVEAL_SPRING } from './components/ui/apple-motion';
 
 export default function App() {
-  const [canvasTheme, setCanvasTheme] = useState('black');
   const shouldReduceMotion = useReducedMotion();
+  const [isFontReady, setIsFontReady] = useState(
+    () => (typeof document !== 'undefined' && document.fonts?.check?.('400 16px Purgatory')) || false
+  );
+  const [revealStep, setRevealStep] = useState('name');
+  const [canScroll, setCanScroll] = useState(true);
 
-  // Sync canvas theme with document attribute
+  const stage = !isFontReady ? 'waiting' : shouldReduceMotion ? 'light' : revealStep;
+
+  // Async curtain timers after Purgatory font readiness:
+  // 'name' (0ms) -> 'slab' (+950ms) -> 'light' (+1950ms)
   useEffect(() => {
-    document.documentElement.setAttribute('data-canvas', canvasTheme);
-  }, [canvasTheme]);
+    if (!isFontReady || shouldReduceMotion) return undefined;
 
-  const sectionMotion = shouldReduceMotion
+    const slabTimer = setTimeout(() => setRevealStep('slab'), 950);
+    const lightTimer = setTimeout(() => setRevealStep('light'), 1950);
+
+    return () => {
+      clearTimeout(slabTimer);
+      clearTimeout(lightTimer);
+    };
+  }, [isFontReady, shouldReduceMotion]);
+
+  useEffect(() => {
+    if (stage !== 'slab' && stage !== 'light') return undefined;
+
+    const syncCanScroll = () => {
+      setCanScroll(document.documentElement.scrollHeight > window.innerHeight + 24);
+    };
+
+    syncCanScroll();
+
+    const observer = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(syncCanScroll)
+      : null;
+    observer?.observe(document.documentElement);
+    window.addEventListener('resize', syncCanScroll, { passive: true });
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', syncCanScroll);
+    };
+  }, [stage]);
+
+  const scrollSectionMotion = shouldReduceMotion
     ? {}
     : {
-        initial: { opacity: 0, y: 18 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: '-40px' },
-        transition: { type: 'spring', stiffness: 100, damping: 20 },
-      };
+      initial: { opacity: 0, y: 10 },
+      whileInView: { opacity: 1, y: 0 },
+      viewport: { once: true, amount: 0.05 },
+      transition: APPLE_REVEAL_SPRING,
+    };
 
   return (
-    <div className="relative min-h-[100dvh] w-full selection:bg-white/20 selection:text-white overflow-x-hidden">
-      {/* 1. Fixed Top-Apex Spotlight Overlay (Remains stationary on scroll) */}
-      <Spotlight />
+    <div className="relative min-h-[100dvh] w-full selection:bg-white/20 selection:text-white overflow-x-clip">
+      {/* Act 3: Overhead stage spotlight switches on after name & slab settle */}
+      <Spotlight active={stage === 'light'} />
 
-      {/* 2. Floating Central Glass Monolith Slab */}
-      <main className="relative z-10 w-full flex justify-center">
-        <GlassMonolith>
-          <div className="space-y-12 sm:space-y-16">
-            {/* Hero Section */}
-            <Hero />
-
-            {/* 01 // Statement */}
-            <motion.div {...sectionMotion}>
+      {/* Acts 1–3: Name alone -> Slab + content slide in from bottom -> Light + Glass ignite */}
+      <main className="relative z-10 w-full flex flex-col items-center">
+        <GlassMonolith stage={stage} onFontReady={setIsFontReady}>
+          <div className="space-y-4 md:space-y-[clamp(0.95rem,2.1dvh,1.35rem)]">
+            <div className="space-y-[clamp(1.35rem,3.4dvh,2.15rem)]">
+              <Hero />
               <ProfessionalStatement />
-            </motion.div>
+            </div>
 
-            {/* 02 // Education */}
-            <motion.div {...sectionMotion}>
+            <ScrollThresholdCue active={stage === 'light' && canScroll} />
+
+            <div
+              data-scroll-emerge={canScroll ? 'true' : 'false'}
+              className="scroll-body-emerge space-y-3 md:space-y-[clamp(0.85rem,2dvh,1.25rem)]"
+            >
               <Education />
-            </motion.div>
-
-            {/* 03 // Telemetry Metrics */}
-            <motion.div {...sectionMotion}>
-              <Metrics />
-            </motion.div>
-
-            {/* 04 // Featured Systems (Asymmetric Grid) */}
-            <motion.div {...sectionMotion}>
               <FeaturedWork />
-            </motion.div>
 
-            {/* 05 // Research & Analysis */}
-            <motion.div {...sectionMotion}>
-              <Research />
-            </motion.div>
+              <div className="pt-2 md:pt-3 space-y-4 md:space-y-[clamp(1rem,2.4dvh,1.5rem)]">
+                <motion.div {...scrollSectionMotion}>
+                  <Capabilities />
+                </motion.div>
 
-            {/* 06 // Capabilities */}
-            <motion.div {...sectionMotion}>
-              <Capabilities />
-            </motion.div>
-
-            {/* 07 // Credentials */}
-            <motion.div {...sectionMotion}>
-              <Certifications />
-            </motion.div>
-
-            {/* 08 // Contact & Canvas Toggle */}
-            <motion.div {...sectionMotion}>
-              <Contact
-                currentTheme={canvasTheme}
-                onToggleTheme={setCanvasTheme}
-              />
-            </motion.div>
+                <motion.div {...scrollSectionMotion}>
+                  <Contact />
+                </motion.div>
+              </div>
+            </div>
           </div>
         </GlassMonolith>
       </main>

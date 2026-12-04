@@ -1,67 +1,71 @@
 import React from 'react';
-import { ArrowUpRight, Download } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import PillButton from '../ui/PillButton';
+import { getAppleInteractiveProps } from '../ui/apple-motion';
+import { getProfileLinks } from '../ui/profile-links';
 import { personalInfo } from '../../data/portfolio-content';
+
+const PROFILE_LINK_CLASS =
+  'inline-flex items-center gap-2 min-h-[44px] md:min-h-[34px] px-3 text-[clamp(0.82rem,1.55dvh,0.92rem)] font-sans tracking-[0.01em] text-zinc-400 hover:text-white transition-colors duration-200 ease-[cubic-bezier(0.32,0.72,0,1)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40 rounded-full';
+
+const QUICK_PROFILES = getProfileLinks('hero');
 
 /**
  * Hero Section
- * Features the flowing perched signature name across the monolith border,
- * editorial typography with serif emphasis, and primary high-contrast CTA.
+ * Travels upward inside the rising GlassMonolith slab in Act 2 without premature per-element pop.
  */
 export default function Hero() {
+  const shouldReduceMotion = useReducedMotion();
+  const linkMotion = getAppleInteractiveProps(shouldReduceMotion, {
+    hoverScale: 1.025,
+    tapScale: 0.96,
+  });
+
   return (
-    <section className="relative pt-6 sm:pt-8 pb-10 sm:pb-12">
-      {/* Perched Signature Name — baseline crosses the glass monolith top edge */}
-      <div className="absolute -top-16 sm:-top-20 md:-top-24 left-0 right-0 flex justify-center pointer-events-none z-20">
-        <h1 className="perched-script-name text-5xl sm:text-6xl md:text-[5rem] text-center px-4 leading-none">
-          {personalInfo.perchedName}
-        </h1>
-      </div>
-
-      <div className="space-y-6">
-        {/* Status Eyebrow Badge */}
-        <div className="flex items-center gap-2.5">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+    <header className="relative">
+      <div className="text-center max-w-[700px] mx-auto">
+        <h2 className="font-display text-[clamp(1.5rem,3.8dvh,2.5rem)] leading-[1.15] tracking-[-0.025em] font-light text-zinc-100">
+          {personalInfo.headlinePrefix}{' '}
+          <span className="font-serif italic font-normal text-white">
+            {personalInfo.headlineAccent}
           </span>
-          <span className="font-mono text-[11px] sm:text-xs text-zinc-400 tracking-wider uppercase select-none">
-            Parul University // CSE (2023 — 2027)
-          </span>
-        </div>
-
-        {/* Editorial Headline with Italic Emphasis */}
-        <h2 className="text-2xl sm:text-3xl md:text-[2rem] leading-[1.25] tracking-tight font-medium text-zinc-100 max-w-[580px]">
-          Engineering resilient systems and defensive architectures that refuse to{' '}
-          <span className="font-serif italic font-normal text-white px-1">break</span>.
         </h2>
 
-        {/* Concise Statement */}
-        <p className="text-zinc-400 text-sm sm:text-[15px] leading-relaxed max-w-[540px]">
-          {personalInfo.tagline} Focused on memory-safe primitives, kernel-level telemetry, and binary exploitation defense.
+        <p className="mt-[clamp(0.7rem,1.8dvh,1.1rem)] font-sans text-[clamp(0.82rem,1.65dvh,0.95rem)] text-zinc-400 tracking-[0.02em] select-none">
+          {personalInfo.subtitle}
         </p>
 
-        {/* Tactical CTAs: Primary High-Contrast White Pill + Sleek Outline */}
-        <div className="flex flex-wrap items-center gap-3 pt-2">
+        <div className="pt-[clamp(1rem,2.6dvh,1.65rem)] flex flex-col items-center gap-[clamp(0.65rem,1.6dvh,1rem)]">
           <PillButton
             href={personalInfo.resumeUrl}
-            download="Piyush_Kumawat_Resume.pdf"
+            download={personalInfo.resumeDownloadName}
             variant="primary"
-            icon={Download}
           >
-            Download Resume
+            {personalInfo.resumeLabel}
           </PillButton>
 
-          <PillButton
-            href="#contact"
-            variant="outline"
-            icon={ArrowUpRight}
-            className="border-zinc-800 text-zinc-300 hover:text-white"
+          <nav
+            aria-label="Quick profile links"
+            className="flex items-center justify-center flex-wrap gap-x-1.5 gap-y-1"
           >
-            Initiate Contact
-          </PillButton>
+            {QUICK_PROFILES.map(({ label, ariaLabel, href, icon: Icon, external }, idx) => (
+              <React.Fragment key={label}>
+                {idx > 0 && <span aria-hidden="true" className="h-3 w-px bg-white/12" />}
+                <motion.a
+                  href={href}
+                  aria-label={ariaLabel}
+                  className={PROFILE_LINK_CLASS}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  {...linkMotion}
+                >
+                  <Icon size={15} strokeWidth={1.5} className="shrink-0" />
+                  <span>{label}</span>
+                </motion.a>
+              </React.Fragment>
+            ))}
+          </nav>
         </div>
       </div>
-    </section>
+    </header>
   );
 }

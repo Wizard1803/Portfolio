@@ -7,9 +7,9 @@ import React from 'react';
 export default function TechTag({ children, className = '' }) {
   return (
     <span className={`tech-pill-badge select-none ${className}`}>
-      <span className="text-zinc-500 text-[10px] font-mono leading-none">[</span>
+      <span className="text-zinc-400/80 text-[10px] font-mono leading-none">[</span>
       <span className="px-0.5">{children}</span>
-      <span className="text-zinc-500 text-[10px] font-mono leading-none">]</span>
+      <span className="text-zinc-400/80 text-[10px] font-mono leading-none">]</span>
     </span>
   );
 }

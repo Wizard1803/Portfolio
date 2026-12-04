@@ -1,39 +1,27 @@
 import React from 'react';
-import SectionHeader from '../layout/SectionHeader';
-import TechTag from '../ui/TechTag';
 import { capabilities } from '../../data/portfolio-content';
 
 /**
  * Capabilities Matrix Section
- * 4-category engineering competency grid.
+ * 4-column typographic layout directly on the monolith glass floor.
  */
 export default function Capabilities() {
   return (
-    <section className="relative">
-      <SectionHeader number="06" title="CAPABILITIES" />
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-        {capabilities.map((cat, idx) => (
-          <div
-            key={idx}
-            className="glass-sub-card p-4 sm:p-5 space-y-3"
-          >
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-2">
-              <span className="font-mono text-xs font-medium text-zinc-200 uppercase tracking-wider">
-                {cat.category}
-              </span>
-              <span className="font-mono text-[10px] text-zinc-500">
-                0{idx + 1}
-              </span>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5 pt-1">
+    <section aria-labelledby="capabilities-heading" className="relative max-w-[920px] mx-auto pt-1 pb-0.5">
+      <h2 id="capabilities-heading" className="sr-only">Capabilities</h2>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-5 sm:gap-5">
+        {capabilities.map((cat) => (
+          <div key={cat.category} className="space-y-1.5">
+            <h3 className="font-display font-medium text-zinc-100 tracking-[-0.01em] text-[13px] sm:text-sm">
+              {cat.category}
+            </h3>
+            <ul className="space-y-1 text-zinc-400 text-[11px] sm:text-xs">
               {cat.skills.map((skill) => (
-                <TechTag key={skill} className="text-[11px]">
+                <li key={skill} className="leading-snug">
                   {skill}
-                </TechTag>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ))}
       </div>
