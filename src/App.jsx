@@ -9,6 +9,7 @@ import Education from './components/sections/Education';
 import FeaturedWork from './components/sections/FeaturedWork';
 import Capabilities from './components/sections/Capabilities';
 import Contact from './components/sections/Contact';
+import CustomCursor from './components/ui/CustomCursor';
 import { APPLE_REVEAL_SPRING } from './components/ui/apple-motion';
 
 export default function App() {
@@ -67,6 +68,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-[100dvh] w-full selection:bg-white/20 selection:text-white overflow-x-clip">
+      <CustomCursor />
       {/* Act 3: Overhead stage spotlight switches on after name & slab settle */}
       <Spotlight active={stage === 'light'} />
 
