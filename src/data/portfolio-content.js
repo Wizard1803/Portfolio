@@ -92,7 +92,7 @@ export const capabilities = [
 ];
 
 export const contactLinks = {
-  email: 'mailto:amritkumawat1803@gmail.com',
+  email: 'mailto:contact@echopiyush.me',
   github: 'https://github.com/Wizard1803',
   linkedin: 'https://linkedin.com/in/kumawat-piyush',
   tryhackme: 'https://tryhackme.com/p/amritkumawat1803',
