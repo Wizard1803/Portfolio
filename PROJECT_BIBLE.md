@@ -19,14 +19,14 @@
 
 | Layer | Technology | Details / Version |
 |---|---|---|
-| **Runtime & Build** | Node.js + Vite | React `19.2.8` SPA, Vite `8.3.0` (`@vitejs/plugin-react`) |
+| **Runtime & Build** | Node.js + Vite | React `19.3.1` SPA, Vite `8.4.1` (`@vitejs/plugin-react` `6.3.1`) |
 | **Language** | JavaScript (ESNext / JSX) | Lightweight iteration with editor `@types/react` hints |
-| **Styling** | Tailwind CSS v4 | `@tailwindcss/vite` `4.3.3`, `@theme` tokens, `@layer components` |
+| **Styling** | Tailwind CSS v4 | `@tailwindcss/vite` `4.3.5`, `@theme` tokens, `@layer components` |
 | **Custom CSS** | Vanilla CSS | Overhead spotlight cone, Double-Fresnel bevels, `scroll(root)` / `view()` optics |
-| **Animation Engine** | Framer Motion | `13.4.4` critically damped springs (`APPLE_SPRING`), 3-act curtain reveal |
-| **Icons** | Lucide React | `1.48.0` (`1.5px–1.6px` stroke) + minimal geometric GitHub/LinkedIn SVGs |
+| **Animation Engine** | Framer Motion | `14.14.0` critically damped springs (`APPLE_SPRING`), 3-act curtain reveal |
+| **Icons** | Lucide React | `1.87.0` (`1.5px–1.6px` stroke) + minimal geometric GitHub/LinkedIn SVGs |
 | **Typography** | Self-hosted WOFF2 + Google Fonts | `Purgatory` (WOFF2), `Bricolage Grotesque`, `Geist`, `Playfair Display` (Italic 400), `JetBrains Mono` |
-| **Linter** | Oxlint | `1.81.0` (`react`, `oxc` plugins) |
+| **Linter** | Oxlint | `1.96.0` (`react`, `oxc` plugins) |
 | **Package Manager** | npm | Single static `dist/` build, zero runtime secrets |
 
 ---

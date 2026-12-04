@@ -7,6 +7,7 @@ import { getProfileLinks } from '../ui/profile-links';
 import { contactContent, contactLinks, personalInfo } from '../../data/portfolio-content';
 
 const CONTACT_PROFILES = getProfileLinks('contact');
+const CURRENT_YEAR = new Date().getFullYear();
 
 /**
  * Contact & Verification Section
@@ -53,7 +54,7 @@ export default function Contact() {
       </div>
 
       <div className="text-[11px] font-mono text-zinc-400 pt-2 border-t border-white/[0.05]">
-        <span>© {new Date().getFullYear()} {personalInfo.name}</span>
+        <span>© {CURRENT_YEAR} {personalInfo.name}</span>
       </div>
     </footer>
   );
