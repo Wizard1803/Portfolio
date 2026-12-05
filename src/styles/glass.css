@@ -761,6 +761,12 @@
   letter-spacing: 0.01em;
 }
 
+/* Optical baseline alignment for leading calligraphic 'P' across ink and frosted planes */
+.perched-initial-p {
+  position: relative;
+  top: -0.15em;
+}
+
 /* Reversible Scroll Threshold Cue */
 @keyframes scroll-bead-drop {
   0% {

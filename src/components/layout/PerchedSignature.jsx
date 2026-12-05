@@ -34,11 +34,21 @@ function measureDomBaselineRimPercent(el, baselineEl) {
   return `${pct.toFixed(2)}%`;
 }
 
+function renderSignatureTextWithLiftedInitial(text) {
+  if (!text) return null;
+  return (
+    <>
+      <span className="perched-initial-p">{text[0]}</span>
+      {text.slice(1)}
+    </>
+  );
+}
+
 function ResponsiveSignatureText() {
   return (
     <>
-      <span className="sm:hidden">{personalInfo.mobilePerchedName}</span>
-      <span className="hidden sm:inline">{personalInfo.perchedName}</span>
+      <span className="sm:hidden">{renderSignatureTextWithLiftedInitial(personalInfo.mobilePerchedName)}</span>
+      <span className="hidden sm:inline">{renderSignatureTextWithLiftedInitial(personalInfo.perchedName)}</span>
     </>
   );
 }

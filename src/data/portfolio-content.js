@@ -36,11 +36,10 @@ export const featuredProjects = [
     id: 'wraith',
     title: 'Wraith',
     iconType: 'shield',
-    status: 'In Progress',
     subtitle:
       'Async offensive framework targeting OWASP API Top 10 across BOLA, mass assignment, and shadow endpoints.',
     tags: ['Python', 'httpx', 'Docker'],
-    url: null,
+    url: 'https://github.com/Wizard1803/Wraith',
   },
 ];
 
