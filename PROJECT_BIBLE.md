@@ -25,7 +25,7 @@
 | **Custom CSS** | Vanilla CSS | Overhead spotlight cone, Double-Fresnel bevels, `scroll(root)` / `view()` optics |
 | **Animation Engine** | Framer Motion | `14.14.0` critically damped springs (`APPLE_SPRING`), 3-act curtain reveal |
 | **Icons** | Lucide React | `1.87.0` (`1.5px–1.6px` stroke) + minimal geometric GitHub/LinkedIn SVGs |
-| **Typography** | Self-hosted WOFF2 + Google Fonts | `Purgatory` (WOFF2), `Bricolage Grotesque`, `Geist`, `Playfair Display` (Italic 400), `JetBrains Mono` |
+| **Typography** | Self-hosted WOFF2 + Google Fonts | `Purgatory` (WOFF2), `Bricolage Grotesque`, `Geist`, `Playfair Display` (Italic), `JetBrains Mono` |
 | **Linter** | Oxlint | `1.96.0` (`react`, `oxc` plugins) |
 | **Package Manager** | npm | Single static `dist/` build, zero runtime secrets |
 
@@ -39,7 +39,7 @@
 4. **NO AI Clichés:** Avoid buzzwords (*"Elevate"*, *"Seamless"*, *"Unleash"*, *"Passionate"*, *"Supercharge"*).
 5. **Hero Inside Monolith:** Centered editorial headline (`"break"` serif accent), concise subtitle, primary `Resume` CTA, quick profile links, and bio statement framed cleanly inside the upper lit monolith.
 6. **Ambient Tinted Depth:** Use multi-layered canvas-tinted shadows and Fresnel edge reflections rather than generic flat drop shadows.
-7. **Balanced Project Layout:** `FeaturedWork` pairs a 2-column security project grid (`HashTrace`, `Wraith`) with a full-width walkthrough card (`Hashnode`), followed by a 4-column `Capabilities` matrix.
+7. **Balanced Project Layout:** `FeaturedWork` pairs a 2-column security project grid (`HashTrace`, `Wraith`) with a 2-column Hashnode write-up grid (`HashTrace` article, `HackTheBox` walkthrough), followed by a 4-column `Capabilities` matrix.
 8. **Apple-Grade Motion & Hover:** Every transition uses critically damped springs or `cubic-bezier(0.32, 0.72, 0, 1)` — never linear curves, never unguarded `:hover` highlights on static elements or touch devices.
 
 ---

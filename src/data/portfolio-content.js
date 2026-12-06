@@ -10,7 +10,7 @@ export const personalInfo = {
   headlinePrefix: 'Engineering systems from the ground up to understand how they',
   headlineAccent: 'break',
   subtitle: 'Offensive Security & Penetration Testing',
-  bio: 'Final-year CSE student focused on offensive security and penetration testing. Sharpening practical skills through HackTheBox, TryHackMe, and Cisco Packet Tracer labs while pursuing HTB CPTS — and building systems to understand how they get compromised.',
+  bio: 'Final-year CSE student focused on offensive security and penetration testing — building systems hands-on to see how they get compromised. Deepening networking via Cisco Packet Tracer and offensive practice across HackTheBox and TryHackMe labs toward HTB CPTS. Open to pentesting internships in web app security, Active Directory, and internal network assessments.',
   resumeUrl: '/resume.pdf',
   resumeLabel: 'Resume',
   resumeDownloadName: 'Piyush_Kumawat_Resume.pdf',
@@ -43,13 +43,24 @@ export const featuredProjects = [
   },
 ];
 
-export const hashnodeWriteup = {
-  title: 'HackTheBox — Starting Point Tier 0 Walkthrough',
-  subtitle: 'Hashnode · Penetration Testing Write-up',
-  abstract:
-    'Published walkthrough on Hashnode documenting the HackTheBox Starting Point Tier 0 challenge path.',
-  url: 'https://piyushblogss.hashnode.dev/htb-starting-point-tier-0',
-};
+export const hashnodeWriteups = [
+  {
+    id: 'hashtrace-blog',
+    title: 'HashTrace — Looking at Password Security Like an Attacker',
+    subtitle: 'Hashnode · Password Security & Tooling Write-up',
+    abstract:
+      'Why normal password meters lie, how HashTrace works, and what I learned building it.',
+    url: 'https://piyushblogss.hashnode.dev/hashtrace',
+  },
+  {
+    id: 'htb-tier-0',
+    title: 'HackTheBox — Starting Point Tier 0 Walkthrough',
+    subtitle: 'Hashnode · Penetration Testing Write-up',
+    abstract:
+      'Published walkthrough on Hashnode documenting the HackTheBox Starting Point Tier 0 challenge path.',
+    url: 'https://piyushblogss.hashnode.dev/htb-starting-point-tier-0',
+  },
+];
 
 export const capabilities = [
   {

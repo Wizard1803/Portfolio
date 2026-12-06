@@ -66,7 +66,7 @@ export default function GlassMonolith({ children, stage = 'waiting', onFontReady
       rafId = null;
       const root = sigRootRef.current;
       if (!root) return;
-      const rangePx = window.innerWidth >= 768 ? 180 : 110;
+      const rangePx = window.innerWidth >= 768 ? 100 : 72;
       const progress = Math.min(1, Math.max(0, window.scrollY / rangePx));
       root.style.setProperty('--sig-scroll', progress.toFixed(4));
     };
@@ -99,9 +99,9 @@ export default function GlassMonolith({ children, stage = 'waiting', onFontReady
     : shouldReduceMotion
       ? { duration: 0.25 }
       : {
-          y: { duration: 0.95, ease: [0.22, 1, 0.36, 1] },
-          opacity: { duration: 0.52, ease: 'easeOut' },
-        };
+        y: { duration: 0.95, ease: [0.22, 1, 0.36, 1] },
+        opacity: { duration: 0.52, ease: 'easeOut' },
+      };
 
   const lightMotion = {
     initial: { opacity: 0 },
@@ -141,9 +141,8 @@ export default function GlassMonolith({ children, stage = 'waiting', onFontReady
           }}
         >
           <div
-            className={`glass-monolith-slab ${
-              showLight ? 'is-lit' : ''
-            } px-5 pt-11 pb-7 sm:px-8 sm:pt-12 sm:pb-8 md:pt-[clamp(3.5rem,7dvh,5rem)] md:px-12 lg:px-14 md:pb-[clamp(1.75rem,4dvh,2.5rem)]`}
+            className={`glass-monolith-slab ${showLight ? 'is-lit' : ''
+              } px-5 pt-11 pb-7 sm:px-8 sm:pt-12 sm:pb-8 md:pt-[clamp(3.5rem,7dvh,5rem)] md:px-12 lg:px-14 md:pb-[clamp(1.75rem,4dvh,2.5rem)]`}
           >
             {showLight && (
               <>
