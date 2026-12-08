@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /resume.pdf
+Disallow: /*.pdf
 
 Sitemap: https://echopiyush.me/sitemap.xml

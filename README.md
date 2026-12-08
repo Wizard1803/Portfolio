@@ -45,7 +45,7 @@ npm install
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
 - **Node version:** Pinned via [`.node-version`](.node-version) (`22.12.0`, matching Vite 8's `>=22.12.0` requirement)
-- **Headers:** [`public/_headers`](public/_headers) is copied to `dist/_headers` and configures CSP, HSTS, `X-Frame-Options`, `X-Content-Type-Options`, cache headers, and `X-Robots-Tag: noindex, nofollow` on `/resume.pdf`
+- **Headers:** [`public/_headers`](public/_headers) is copied to `dist/_headers` and configures CSP, HSTS, `X-Frame-Options`, `X-Content-Type-Options`, cache headers, and `Content-Disposition: inline` + `X-Robots-Tag: noindex, nofollow` on `/*.pdf`
 
 Run `npm run lint && npm run build` before deploying `dist/`.
 

@@ -39,7 +39,7 @@
 4. **NO AI Clichés:** Avoid buzzwords (*"Elevate"*, *"Seamless"*, *"Unleash"*, *"Passionate"*, *"Supercharge"*).
 5. **Hero Inside Monolith:** Centered editorial headline (`"break"` serif accent), concise subtitle, primary `Resume` CTA, quick profile links, and bio statement framed cleanly inside the upper lit monolith.
 6. **Ambient Tinted Depth:** Use multi-layered canvas-tinted shadows and Fresnel edge reflections rather than generic flat drop shadows.
-7. **Balanced Project Layout:** `FeaturedWork` pairs a 2-column security project grid (`HashTrace`, `Wraith`) with a 2-column Hashnode write-up grid (`HashTrace` article, `HackTheBox` walkthrough), followed by a 4-column `Capabilities` matrix.
+7. **Balanced Project Layout:** `FeaturedWork` pairs a 2-column security project grid (`HashTrace`, `Wraith`) with a 2-column Hashnode write-up grid (`HashTrace` article, `HackTheBox` walkthrough), followed by a borderless 2×2 `HandsOnPractice` matrix, 4-column `Capabilities`, `Education` (with coursework & certifications), and `Contact`.
 8. **Apple-Grade Motion & Hover:** Every transition uses critically damped springs or `cubic-bezier(0.32, 0.72, 0, 1)` — never linear curves, never unguarded `:hover` highlights on static elements or touch devices.
 
 ---
@@ -61,7 +61,7 @@
 
 ### D. 3-Act Entrance & Scroll Handoff (`App.jsx`, `ScrollThresholdCue.jsx`)
 - Sequence after `Purgatory` readiness: `'name'` (`0ms`) → `'slab'` (`+950ms`) → `'light'` (`+1950ms`); jumps directly to `'light'` under `prefers-reduced-motion: reduce`.
-- A `24px` vertical glowing light thread (`ScrollThresholdCue`) sits in the chapter pause below `ProfessionalStatement` and fades out over `0px → 48px` scroll as `Education`–`Contact` emerge cleanly (`18px → 78px` mobile / `24px → 96px` desktop) via `scroll(root)` when scrollable.
+- A `24px` vertical glowing light thread (`ScrollThresholdCue`) sits in the chapter pause below `ProfessionalStatement` and fades out over `0px → 48px` scroll as `FeaturedWork`–`Contact` emerge cleanly (`18px → 78px` mobile / `24px → 96px` desktop) via `scroll(root)` when scrollable.
 
 ### E. Hardware SVG Cursor & Border Catch (`CustomCursor.jsx`)
 - Active only on desktop fine pointers (`(hover: hover) and (pointer: fine)`).
@@ -79,6 +79,7 @@ d:\Projects\masti\
 │   ├── _headers                        # Cloudflare Pages security & cache headers
 │   ├── favicon.svg                     # Monospace PK monogram icon
 │   ├── resume.pdf                      # CV PDF (disallowed in robots.txt)
+│   ├── *.pdf                           # View-only certification PDFs (inline + noindex)
 │   ├── robots.txt                      # Search indexing rules for echopiyush.me
 │   └── sitemap.xml                     # Root URL sitemap
 ├── src/
@@ -91,8 +92,9 @@ d:\Projects\masti\
 │   │   ├── sections/
 │   │   │   ├── Hero.jsx                # Headline, subtitle, Resume CTA, quick links
 │   │   │   ├── ProfessionalStatement.jsx # Bio sub-card
-│   │   │   ├── Education.jsx           # University & degree top-lit plaque
-│   │   │   ├── FeaturedWork.jsx        # Security project grid + Hashnode walkthrough
+│   │   │   ├── Education.jsx           # Degree, coursework & certifications plaque
+│   │   │   ├── FeaturedWork.jsx        # Security project grid + Hashnode write-up grid
+│   │   │   ├── HandsOnPractice.jsx     # 2×2 labs, TryHackMe rank, Forage & Packet Tracer
 │   │   │   ├── Capabilities.jsx        # 4-column offensive security & tooling matrix
 │   │   │   └── Contact.jsx             # Closing footer, email CTA & platform links
 │   │   └── ui/

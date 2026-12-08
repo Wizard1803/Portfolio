@@ -7,6 +7,7 @@ import Hero from './components/sections/Hero';
 import ProfessionalStatement from './components/sections/ProfessionalStatement';
 import Education from './components/sections/Education';
 import FeaturedWork from './components/sections/FeaturedWork';
+import HandsOnPractice from './components/sections/HandsOnPractice';
 import Capabilities from './components/sections/Capabilities';
 import Contact from './components/sections/Contact';
 import CustomCursor from './components/ui/CustomCursor';
@@ -85,20 +86,25 @@ export default function App() {
 
             <div
               data-scroll-emerge={canScroll ? 'true' : 'false'}
-              className="scroll-body-emerge space-y-3 md:space-y-[clamp(0.85rem,2dvh,1.25rem)]"
+              className="scroll-body-emerge space-y-8 md:space-y-[clamp(2rem,4.4dvh,2.75rem)]"
             >
-              <Education />
               <FeaturedWork />
 
-              <div className="pt-2 md:pt-3 space-y-4 md:space-y-[clamp(1rem,2.4dvh,1.5rem)]">
-                <motion.div {...scrollSectionMotion}>
-                  <Capabilities />
-                </motion.div>
+              <motion.div {...scrollSectionMotion}>
+                <HandsOnPractice />
+              </motion.div>
 
-                <motion.div {...scrollSectionMotion}>
-                  <Contact />
-                </motion.div>
-              </div>
+              <motion.div {...scrollSectionMotion}>
+                <Capabilities />
+              </motion.div>
+
+              <motion.div {...scrollSectionMotion}>
+                <Education />
+              </motion.div>
+
+              <motion.div {...scrollSectionMotion}>
+                <Contact />
+              </motion.div>
             </div>
           </div>
         </GlassMonolith>

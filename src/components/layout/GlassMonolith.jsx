@@ -142,7 +142,7 @@ export default function GlassMonolith({ children, stage = 'waiting', onFontReady
         >
           <div
             className={`glass-monolith-slab ${showLight ? 'is-lit' : ''
-              } px-5 pt-11 pb-7 sm:px-8 sm:pt-12 sm:pb-8 md:pt-[clamp(3.5rem,7dvh,5rem)] md:px-12 lg:px-14 md:pb-[clamp(1.75rem,4dvh,2.5rem)]`}
+              } px-5 pt-11 pb-8 sm:px-8 sm:pt-12 sm:pb-10 md:pt-[clamp(3.5rem,7dvh,5rem)] md:px-12 lg:px-14 md:pb-[clamp(2.25rem,5dvh,3rem)]`}
           >
             {showLight && (
               <>

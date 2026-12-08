@@ -6,7 +6,7 @@ import TechTag from '../ui/TechTag';
 import { getAppleArrowProps } from '../ui/apple-motion';
 import { featuredProjects, hashnodeWriteups } from '../../data/portfolio-content';
 
-const WORK_GRID_CLASS = 'grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-[clamp(0.75rem,1.9dvh,1.1rem)]';
+const WORK_GRID_CLASS = 'grid grid-cols-1 sm:grid-cols-2 gap-3.5 md:gap-4';
 
 const iconMap = {
   terminal: Terminal,
@@ -24,7 +24,7 @@ export default function FeaturedWork() {
   const arrowMotion = getAppleArrowProps(shouldReduceMotion);
 
   return (
-    <section aria-labelledby="work-heading" className="relative max-w-[920px] mx-auto space-y-3 md:space-y-[clamp(0.75rem,1.9dvh,1.1rem)]">
+    <section aria-labelledby="work-heading" className="relative max-w-[920px] mx-auto space-y-3.5 md:space-y-4">
       <h2 id="work-heading" className="sr-only">Featured Projects &amp; Write-ups</h2>
       {/* Balanced Machined Glass Project Grid */}
       <div className={WORK_GRID_CLASS}>
@@ -45,14 +45,14 @@ export default function FeaturedWork() {
             <LitGlassCard
               key={project.id}
               {...linkProps}
-              className={`group flex flex-col justify-between p-4 sm:p-[clamp(0.95rem,2.1dvh,1.25rem)] gap-2.5 ${hasLink ? 'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/35' : ''
+              className={`group flex flex-col justify-between p-5 sm:p-6 gap-3 ${hasLink ? 'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/35' : ''
                 }`}
             >
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <Icon size={15} strokeWidth={1.6} className="text-zinc-200 shrink-0" />
-                    <h3 className="font-display text-[clamp(0.92rem,1.85dvh,1.05rem)] font-medium text-white tracking-[-0.015em] truncate">
+                    <h3 className="font-display text-[clamp(0.95rem,1.9dvh,1.08rem)] font-medium text-white tracking-[-0.015em] truncate">
                       {project.title}
                     </h3>
                   </div>
@@ -72,7 +72,7 @@ export default function FeaturedWork() {
                   ) : null}
                 </div>
 
-                <p className="text-xs text-zinc-400 leading-relaxed">
+                <p className="text-[13px] text-zinc-400 leading-[1.6]">
                   {project.subtitle}
                 </p>
               </div>
@@ -102,11 +102,11 @@ export default function FeaturedWork() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Read ${writeup.title}`}
-              className="group flex flex-col justify-between p-4 sm:p-[clamp(0.95rem,2.1dvh,1.25rem)] gap-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/35"
+              className="group flex flex-col justify-between p-5 sm:p-6 gap-2.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/35"
             >
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-display text-[clamp(0.92rem,1.85dvh,1.05rem)] font-medium text-white tracking-[-0.015em] flex items-start gap-2 min-w-0">
+                  <h3 className="font-display text-[clamp(0.95rem,1.9dvh,1.08rem)] font-medium text-white tracking-[-0.015em] flex items-start gap-2 min-w-0">
                     <FileText size={15} strokeWidth={1.6} className="text-zinc-200 shrink-0 mt-0.5" />
                     <span>{writeup.title}</span>
                   </h3>
@@ -124,8 +124,8 @@ export default function FeaturedWork() {
               </div>
 
               {writeup.abstract && (
-                <p className="text-xs text-zinc-400/90 leading-relaxed pt-0.5 line-clamp-2">
-                  <span className="text-zinc-400">Abstract: </span>
+                <p className="text-[13px] text-zinc-400/90 leading-[1.6] pt-0.5 line-clamp-2">
+                  <span className="text-zinc-300/90">Abstract: </span>
                   {writeup.abstract}
                 </p>
               )}

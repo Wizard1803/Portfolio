@@ -18,9 +18,31 @@ export const personalInfo = {
 
 export const education = {
   degree: 'Bachelor of Technology — Computer Science & Engineering',
-  institution: 'Parul University, Vadodara, India',
+  institution: 'Parul University, Vadodara',
   period: '2023 – 2027',
+  coursework: ['Computer Networks', 'Operating Systems', 'Information & Network Security'],
 };
+
+export const certifications = [
+  {
+    title: 'Computer Networks and Internet Protocol',
+    issuer: 'NPTEL, IIT Kharagpur',
+    year: '2025',
+    url: '/Computer%20Networks%20And%20Internet%20Protocol.pdf',
+  },
+  {
+    title: 'Oracle Cloud Infrastructure Certified Architect Associate',
+    issuer: 'Oracle',
+    year: '2026',
+    url: '/OCI%20Architect%20Associate.pdf',
+  },
+  {
+    title: 'Oracle Certified Professional: Java SE 17 Developer',
+    issuer: 'Oracle',
+    year: '2025',
+    url: '/JAVA_SE17.pdf',
+  },
+];
 
 export const featuredProjects = [
   {
@@ -62,6 +84,44 @@ export const hashnodeWriteups = [
   },
 ];
 
+export const handsOnPractice = [
+  {
+    id: 'tryhackme',
+    title: 'TryHackMe',
+    badge: 'Top 2%',
+    description:
+      'Completed Cyber Security 101 and Jr. Penetration Tester paths across web exploitation, service enumeration, and Linux/Windows fundamentals.',
+    url: 'https://tryhackme.com/p/amritkumawat1803',
+    ariaLabel: 'View TryHackMe profile',
+  },
+  {
+    id: 'hackthebox',
+    title: 'HackTheBox',
+    badge: null,
+    description:
+      'Actively solving beginner-to-intermediate machines focused on reconnaissance, web exploitation, and privilege escalation.',
+    url: 'https://profile.hackthebox.com/profile/019ef552-003a-723c-8450-4897c503a6af',
+    ariaLabel: 'View HackTheBox profile',
+  },
+  {
+    id: 'deloitte-forage',
+    title: 'Deloitte Australia Cyber Job Sim',
+    badge: 'Forage',
+    description:
+      'Investigated web server logs to identify anomalous traffic patterns and potential threats.',
+    url: '/deloitte%20cyber%20simulation.pdf',
+    ariaLabel: 'View Deloitte Australia Cyber Job Simulation certificate',
+  },
+  {
+    id: 'cisco-packet-tracer',
+    title: 'Cisco Packet Tracer Labs',
+    badge: null,
+    description:
+      'Designed and simulated multi-VLAN network topologies covering CIDR/VLSM subnetting, 802.1Q trunking, and static/inter-VLAN routing.',
+    url: null,
+  },
+];
+
 export const capabilities = [
   {
     category: 'Offensive Security',
@@ -82,21 +142,21 @@ export const capabilities = [
     ],
   },
   {
-    category: 'Platforms & Labs',
+    category: 'Platforms & Stack',
     skills: [
       'Kali Linux & Linux',
-      'HackTheBox & TryHackMe',
-      'Cisco Packet Tracer',
+      'Python & Java SE 17',
+      'Docker & Oracle Cloud',
       'Git & GitHub',
     ],
   },
   {
-    category: 'Training & Focus',
+    category: 'Domain Focus',
     skills: [
       'HTB CPTS (In Progress)',
-      'Jr. Penetration Tester',
-      'THM Cyber Security 101',
-      'Deloitte Cyber Job Sim',
+      'OWASP API Top 10',
+      'Active Directory & Networks',
+      'VLAN & Log Analysis',
     ],
   },
 ];

@@ -19,13 +19,13 @@ export default function Contact() {
   const arrowMotion = getAppleArrowProps(shouldReduceMotion);
 
   return (
-    <footer id="contact" className="relative max-w-[920px] mx-auto pt-4 border-t border-white/[0.08] space-y-3.5">
-      <div className="space-y-3">
-        <p className="text-zinc-400 text-xs leading-relaxed max-w-[540px]">
+    <footer id="contact" className="relative max-w-[920px] mx-auto pt-7 sm:pt-8 border-t border-white/[0.08] space-y-4">
+      <div className="space-y-3.5">
+        <p className="text-zinc-400 text-[13px] leading-[1.6] max-w-[560px]">
           {contactContent.pitch}
         </p>
 
-        <nav aria-label="Contact and profile links" className="flex flex-wrap items-center gap-2">
+        <nav aria-label="Contact and profile links" className="flex flex-wrap items-center gap-2.5">
           <PillButton href={contactLinks.email} icon={Mail}>
             {contactContent.ctaLabel}
           </PillButton>
@@ -53,7 +53,7 @@ export default function Contact() {
         </nav>
       </div>
 
-      <div className="text-[11px] font-mono text-zinc-400 pt-2 border-t border-white/[0.05]">
+      <div className="text-[11.5px] font-mono text-zinc-400 pt-4 border-t border-white/[0.05]">
         <span>© {CURRENT_YEAR} {personalInfo.name}</span>
       </div>
     </footer>
