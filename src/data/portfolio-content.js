@@ -36,12 +36,6 @@ export const certifications = [
     year: '2026',
     url: '/OCI%20Architect%20Associate.pdf',
   },
-  {
-    title: 'Oracle Certified Professional: Java SE 17 Developer',
-    issuer: 'Oracle',
-    year: '2025',
-    url: '/JAVA_SE17.pdf',
-  },
 ];
 
 export const featuredProjects = [
@@ -145,7 +139,7 @@ export const capabilities = [
     category: 'Platforms & Stack',
     skills: [
       'Kali Linux & Linux',
-      'Python & Java SE 17',
+      'Python',
       'Docker & Oracle Cloud',
       'Git & GitHub',
     ],
