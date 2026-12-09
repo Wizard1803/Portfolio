@@ -27,6 +27,7 @@ export default function LitGlassCard({
 
   return (
     <Tag className={`${baseClass} ${className}`} {...interactiveMotion} {...props}>
+      {isAnchor && <div className="glass-card-hover-glaze" aria-hidden="true" />}
       {children}
 
       {isLightOn && (
@@ -37,7 +38,6 @@ export default function LitGlassCard({
           transition={{ duration: shouldReduceMotion ? 0.25 : 0.85, ease: [0.22, 1, 0.36, 1] }}
           aria-hidden="true"
         >
-          <div className="glass-card-ambient-rim" />
           <div className="glass-card-scroll-beam absolute inset-0 rounded-[inherit] pointer-events-none">
             <div className="glass-card-top-rim" />
             <div className="glass-card-top-glaze" />

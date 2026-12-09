@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { frame, cancelFrame } from 'framer-motion/dom';
+import Lenis from 'lenis';
 import Spotlight from './components/layout/Spotlight';
 import GlassMonolith from './components/layout/GlassMonolith';
 import ScrollThresholdCue from './components/layout/ScrollThresholdCue';
@@ -20,6 +22,16 @@ export default function App() {
   );
   const [revealStep, setRevealStep] = useState('name');
   const [canScroll, setCanScroll] = useState(true);
+  const scrollListenersRef = useRef(null);
+  if (scrollListenersRef.current === null) {
+    scrollListenersRef.current = new Set();
+  }
+
+  const subscribeScroll = useCallback((listener) => {
+    const listeners = scrollListenersRef.current;
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  }, []);
 
   const stage = !isFontReady ? 'waiting' : shouldReduceMotion ? 'light' : revealStep;
 
@@ -58,6 +70,43 @@ export default function App() {
     };
   }, [stage]);
 
+  const isLenisActive = stage === 'light' && !shouldReduceMotion;
+
+  // Exponential ease-out wheel smoothing synced with Framer Motion's frame loop (touch stays native)
+  useEffect(() => {
+    if (!isLenisActive || typeof window === 'undefined') {
+      return undefined;
+    }
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      syncTouch: false,
+      anchors: true,
+      autoRaf: false,
+    });
+
+    const unsubscribeScroll = lenis.on('scroll', (instance) => {
+      for (const listener of scrollListenersRef.current) {
+        listener(instance.scroll);
+      }
+    });
+
+    const syncLenisFrame = ({ timestamp }) => lenis.raf(timestamp);
+    frame.update(syncLenisFrame, true);
+
+    const handleLayoutSettled = () => lenis.resize();
+    window.addEventListener('portfolio:layout-settled', handleLayoutSettled);
+
+    return () => {
+      unsubscribeScroll();
+      cancelFrame(syncLenisFrame);
+      window.removeEventListener('portfolio:layout-settled', handleLayoutSettled);
+      lenis.destroy();
+    };
+  }, [isLenisActive]);
+
   const scrollSectionMotion = shouldReduceMotion
     ? {}
     : {
@@ -69,7 +118,7 @@ export default function App() {
 
   return (
     <div className="relative min-h-[100dvh] w-full selection:bg-white/20 selection:text-white overflow-x-clip">
-      <CustomCursor />
+      <CustomCursor subscribeScroll={subscribeScroll} isLenisActive={isLenisActive} />
       {/* Act 3: Overhead stage spotlight switches on after name & slab settle */}
       <Spotlight active={stage === 'light'} />
 

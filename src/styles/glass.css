@@ -176,18 +176,6 @@
   z-index: 27;
 }
 
-/* Subtle micro-frosted crystal scatter across the slab interior (rendered once lit) */
-.glass-monolith-slab.is-lit::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0.024;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 1;
-}
-
 @layer components {
 
   /* Nested Smoked Glass Sub-Cards: borders fade smoothly top -> sides -> zero at bottom */
@@ -197,8 +185,6 @@
     isolation: isolate;
     border: 1px solid transparent;
     border-radius: 1.125rem;
-    transition: filter 0.32s cubic-bezier(0.32, 0.72, 0, 1),
-      box-shadow 0.32s cubic-bezier(0.32, 0.72, 0, 1);
   }
 
   .glass-sub-card {
@@ -216,60 +202,47 @@
     box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.55);
   }
 
+  /* Compositor-only opacity hover glaze (replaces filter + box-shadow hover repaints) */
+  .glass-card-hover-glaze {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.055) 0%,
+        rgba(255, 255, 255, 0.024) 55%,
+        rgba(255, 255, 255, 0.01) 100%);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+    z-index: -1;
+  }
+
   @media (hover: hover) and (pointer: fine) {
 
-    a.glass-sub-card:hover,
-    a.glass-sub-card-lit:hover {
-      filter: brightness(1.12);
-      box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.68);
+    a.glass-sub-card:hover .glass-card-hover-glaze,
+    a.glass-sub-card-lit:hover .glass-card-hover-glaze {
+      opacity: 1;
     }
   }
 
-  a.glass-sub-card:active,
-  a.glass-sub-card-lit:active {
-    filter: brightness(1.06);
+  a.glass-sub-card:active .glass-card-hover-glaze,
+  a.glass-sub-card-lit:active .glass-card-hover-glaze {
+    opacity: 0.55;
   }
 }
 
-/* Ambient graduated border (even in lower dark zone, fades to zero at bottom) */
-.glass-card-ambient-rim {
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.12) 22%,
-      rgba(255, 255, 255, 0.05) 52%,
-      rgba(255, 255, 255, 0.015) 78%,
-      rgba(255, 255, 255, 0) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.glass-sub-card-lit .glass-card-ambient-rim {
-  background: linear-gradient(180deg,
-      rgba(255, 255, 255, 0.28) 0%,
-      rgba(255, 255, 255, 0.15) 24%,
-      rgba(255, 255, 255, 0.06) 54%,
-      rgba(255, 255, 255, 0.018) 80%,
-      rgba(255, 255, 255, 0) 100%);
-}
-
-/* Bright spotlight-struck graduated top border + inner specular rim */
+/* Single graduated top border + inner specular rim (modulated by scroll-view opacity) */
 .glass-card-top-rim {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
   background: linear-gradient(180deg,
-      rgba(255, 255, 255, 0.56) 0%,
-      rgba(255, 255, 255, 0.30) 18%,
-      rgba(255, 255, 255, 0.11) 46%,
-      rgba(255, 255, 255, 0.025) 74%,
+      rgba(255, 255, 255, 0.65) 0%,
+      rgba(255, 255, 255, 0.36) 18%,
+      rgba(255, 255, 255, 0.14) 46%,
+      rgba(255, 255, 255, 0.035) 74%,
       rgba(255, 255, 255, 0) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -280,10 +253,10 @@
 
 .glass-sub-card-lit .glass-card-top-rim {
   background: linear-gradient(180deg,
-      rgba(255, 255, 255, 0.68) 0%,
-      rgba(255, 255, 255, 0.38) 20%,
-      rgba(255, 255, 255, 0.14) 48%,
-      rgba(255, 255, 255, 0.03) 76%,
+      rgba(255, 255, 255, 0.76) 0%,
+      rgba(255, 255, 255, 0.44) 20%,
+      rgba(255, 255, 255, 0.18) 48%,
+      rgba(255, 255, 255, 0.045) 76%,
       rgba(255, 255, 255, 0) 100%);
 }
 
@@ -338,15 +311,15 @@
 
 @keyframes card-spotlight-catch {
   0% {
-    opacity: 0.22;
+    opacity: 0.45;
   }
 
   24% {
-    opacity: 0.48;
+    opacity: 0.60;
   }
 
   48% {
-    opacity: 0.86;
+    opacity: 0.88;
   }
 
   68% {
@@ -813,12 +786,12 @@
 @keyframes scroll-body-rise {
   0% {
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.985);
+    transform: translate3d(0, 14px, 0);
   }
 
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -857,7 +830,6 @@
   }
 
   .scroll-body-emerge[data-scroll-emerge="true"] {
-    transform-origin: 50% 0%;
     will-change: transform, opacity;
     animation: scroll-body-rise linear both;
     animation-timeline: scroll(root);
@@ -947,6 +919,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
+  .glass-card-hover-glaze {
+    transition: none;
+  }
 
   .glass-sub-card::before,
   .glass-sub-card-lit::before,

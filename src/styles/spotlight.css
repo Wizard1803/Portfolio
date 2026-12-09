@@ -41,17 +41,17 @@
   background: conic-gradient(
     from 0deg at 50% -90px,
     transparent 0deg,
-    transparent 112deg,
-    rgba(255, 255, 255, 0.014) 122deg,
-    rgba(255, 255, 255, 0.05) 136deg,
-    rgba(255, 255, 255, 0.115) 154deg,
-    rgba(255, 255, 255, 0.185) 172deg,
+    transparent 108deg,
+    rgba(255, 255, 255, 0.012) 120deg,
+    rgba(255, 255, 255, 0.048) 134deg,
+    rgba(255, 255, 255, 0.115) 152deg,
+    rgba(255, 255, 255, 0.185) 170deg,
     rgba(255, 255, 255, 0.22) 180deg,
-    rgba(255, 255, 255, 0.185) 188deg,
-    rgba(255, 255, 255, 0.115) 206deg,
-    rgba(255, 255, 255, 0.05) 224deg,
-    rgba(255, 255, 255, 0.014) 238deg,
-    transparent 248deg,
+    rgba(255, 255, 255, 0.185) 190deg,
+    rgba(255, 255, 255, 0.115) 208deg,
+    rgba(255, 255, 255, 0.048) 226deg,
+    rgba(255, 255, 255, 0.012) 240deg,
+    transparent 252deg,
     transparent 360deg
   );
   -webkit-mask-image: linear-gradient(
@@ -70,7 +70,6 @@
     rgba(0, 0, 0, 0.18) 70%,
     transparent 90%
   );
-  filter: blur(24px);
   transform: translateZ(0);
 }
 
@@ -83,21 +82,27 @@
   background: conic-gradient(
     from 0deg at 50% -90px,
     transparent 0deg,
-    transparent 124deg,
-    rgba(255, 255, 255, 0.04) 131deg,
-    transparent 137deg,
-    rgba(255, 255, 255, 0.055) 147deg,
-    rgba(255, 255, 255, 0.012) 153deg,
-    rgba(255, 255, 255, 0.07) 164deg,
-    rgba(255, 255, 255, 0.02) 171deg,
-    rgba(255, 255, 255, 0.085) 180deg,
-    rgba(255, 255, 255, 0.02) 189deg,
-    rgba(255, 255, 255, 0.07) 196deg,
-    rgba(255, 255, 255, 0.012) 207deg,
-    rgba(255, 255, 255, 0.055) 213deg,
-    transparent 223deg,
-    rgba(255, 255, 255, 0.04) 229deg,
-    transparent 236deg,
+    transparent 120deg,
+    rgba(255, 255, 255, 0.014) 126deg,
+    rgba(255, 255, 255, 0.032) 131deg,
+    rgba(255, 255, 255, 0.012) 136deg,
+    rgba(255, 255, 255, 0.008) 141deg,
+    rgba(255, 255, 255, 0.045) 148deg,
+    rgba(255, 255, 255, 0.014) 155deg,
+    rgba(255, 255, 255, 0.032) 160deg,
+    rgba(255, 255, 255, 0.062) 165deg,
+    rgba(255, 255, 255, 0.022) 172deg,
+    rgba(255, 255, 255, 0.075) 180deg,
+    rgba(255, 255, 255, 0.022) 188deg,
+    rgba(255, 255, 255, 0.062) 195deg,
+    rgba(255, 255, 255, 0.032) 200deg,
+    rgba(255, 255, 255, 0.014) 205deg,
+    rgba(255, 255, 255, 0.045) 212deg,
+    rgba(255, 255, 255, 0.008) 219deg,
+    rgba(255, 255, 255, 0.012) 224deg,
+    rgba(255, 255, 255, 0.032) 229deg,
+    rgba(255, 255, 255, 0.014) 234deg,
+    transparent 240deg,
     transparent 360deg
   );
   -webkit-mask-image: linear-gradient(
@@ -114,7 +119,6 @@
     rgba(0, 0, 0, 0.24) 58%,
     transparent 78%
   );
-  filter: blur(14px);
   transform: translateZ(0);
 }
 

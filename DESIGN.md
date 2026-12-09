@@ -67,13 +67,13 @@
 
 ## 4. Component Blueprints
 
-- **`Spotlight.jsx` (`spotlight.css`):** Fixed 5-layer overhead optics (`apex-beam`, >115° `conical-beam` `blur(28px)`, volumetric `rays` `blur(16px)`, `280×88px` ceiling `source-pin`, `0.032` overlay grain).
+- **`Spotlight.jsx` (`spotlight.css`):** Fixed 5-layer overhead optics (`apex-beam`, >115° smooth-stop `conical-beam`, volumetric `rays`, `280×88px` ceiling `source-pin`, `0.025` overlay grain).
 - **`PerchedSignature.jsx`:** Measures live bounding box + canvas `'uma'` ink drop to set `--sig-rim`, aligning letters flush on the upper glass ledge.
 - **`GlassMonolith.jsx`:** Unmounted until `'slab'`, rises unlit without backdrop blur, enables `.is-lit` + Double-Fresnel beams at `'light'`.
-- **`LitGlassCard.jsx`:** Renders `<motion.a>` when clickable (`as="a"`) or static `<div>`, overlays `.glass-card-ambient-rim` + `view()`-driven `.glass-card-top-rim` / `.glass-card-top-glaze` once lit, and inherits CSS `::before` border catch + `::after` glass glint.
+- **`LitGlassCard.jsx`:** Renders `<motion.a>` when clickable (`as="a"`) or static `<div>`, adds compositor-only `.glass-card-hover-glaze` opacity feedback, overlays single `view()`-driven `.glass-card-top-rim` / `.glass-card-top-glaze` once lit, and inherits CSS `::before` border catch + `::after` glass glint.
 - **`ScrollThresholdCue.jsx`:** `24px` vertical `1px` light thread centered in the `~48px` chapter pause below `ProfessionalStatement`, fading out over `0px → 48px` scroll as `Education`–`Contact` emerge (`18px–78px` mobile / `24px–96px` desktop).
 - **`PillButton.jsx`:** Supports `primary` (`.primary-white-pill-btn`) and `outline` (`.tactical-pill-btn`) variants with nested circular icon badge, `APPLE_SPRING` scale, `:active` touch dimming, and `focus-visible` ring.
-- **`CustomCursor.jsx`:** Applies `32×32` inline SVG hardware cursors (`default`, `pointer`, `text`) on fine-pointer desktops and computes `95px` proximity `--mx`, `--my`, `--glow` in a single batched `rAF` pass.
+- **`CustomCursor.jsx`:** Applies `32×32` inline SVG hardware cursors (`default`, `pointer`, `text`) on fine-pointer desktops, caches card geometry in document coordinates, and computes `95px` proximity `--mx`, `--my`, `--glow` synchronously inside Lenis's Motion-driven frame.
 
 ---
 
@@ -82,7 +82,7 @@
 ### 3-Act Entrance Timeline
 1. **Act 1 (`0ms`):** `'name'` — `PerchedSignature` scales `0.93 → 1` over `0.65s`.
 2. **Act 2 (`+950ms`):** `'slab'` — Monolith glides upward from `min(58vh, 540px)` over `0.95s` (`[0.22, 1, 0.36, 1]`), refraction blooms at `0.58s` delay.
-3. **Act 3 (`+1950ms`):** `'light'` — Spotlight (`0.90s`), Double-Fresnel borders (`0.85s`), card rims (`0.85s`), and scroll thread (`0.75s`) illuminate together.
+3. **Act 3 (`+1950ms`):** `'light'` — Spotlight (`0.90s`), Double-Fresnel borders (`0.85s`), card rims (`0.85s`), scroll thread (`0.75s`), and `Lenis` (`duration: 1.2`, exponential ease-out, synced via Motion `frame.update`, `syncTouch: false`) activate together.
 
 ### Shared Apple Springs (`src/components/ui/apple-motion.js`)
 - `APPLE_SPRING`: `{ type: 'spring', stiffness: 420, damping: 36, mass: 0.8 }` (interactive hover/tap across pills, links, cards, and child arrow nudges).
@@ -97,5 +97,5 @@
   - `640px–767px` (`sm`): `Piyush Kumawat` signature, `sm:pt-[5.5rem]`, `sm:px-8 sm:pt-12 sm:pb-8` slab, `2-col` FeaturedWork, `4-col` Capabilities.
   - `>= 768px` (`md+`): `md:pt-[32dvh]`, `0px 220px` signature recession, `24px 96px` body emergence.
 - **Touch & Input:** `>= 44px` tap targets on mobile, `touch-action: manipulation` on `a, button`, `@media (hover: hover) and (pointer: fine)` around CSS `:hover` rules to prevent sticky mobile hovers.
-- **Reduced Motion & Transparency:** `useReducedMotion()` bypasses transforms and curtain delays; `@media (prefers-reduced-motion: reduce)` halts CSS scroll/cursor animations; `@media (prefers-reduced-transparency: reduce)` switches glass surfaces to `#111114`.
+- **Reduced Motion & Transparency:** `useReducedMotion()` bypasses transforms, curtain delays, and `Lenis`; `@media (prefers-reduced-motion: reduce)` halts CSS scroll/cursor animations; `@media (prefers-reduced-transparency: reduce)` switches glass surfaces to `#111114`.
 - **Viewport Safety:** Always uses `min-h-[100dvh]` (never `100vh`) and `overflow-x-clip`.

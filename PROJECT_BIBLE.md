@@ -24,6 +24,7 @@
 | **Styling** | Tailwind CSS v4 | `@tailwindcss/vite` `4.3.5`, `@theme` tokens, `@layer components` |
 | **Custom CSS** | Vanilla CSS | Overhead spotlight cone, Double-Fresnel bevels, `scroll(root)` / `view()` optics |
 | **Animation Engine** | Framer Motion | `14.14.0` critically damped springs (`APPLE_SPRING`), 3-act curtain reveal |
+| **Smooth Scroll** | Lenis | `1.3.30` wheel smoothing (`duration: 1.2`, exponential ease-out, synced via Motion `frame.update`, `syncTouch: false`) |
 | **Icons** | Lucide React | `1.87.0` (`1.5px–1.6px` stroke) + minimal geometric GitHub/LinkedIn SVGs |
 | **Typography** | Self-hosted WOFF2 + Google Fonts | `Purgatory` (WOFF2), `Bricolage Grotesque`, `Geist`, `Playfair Display` (Italic), `JetBrains Mono` |
 | **Linter** | Oxlint | `1.96.0` (`react`, `oxc` plugins) |
@@ -52,7 +53,7 @@
 
 ### B. The Monolith Glass Slab (`GlassMonolith.jsx`)
 - Centered container (`max-w-[1200px]`), starting at `pt-[4.75rem]` (mobile), `sm:pt-[5.5rem]`, `md:pt-[32dvh]` (desktop).
-- Rises unlit during Act 2 (`stage === 'slab'`) after silent pre-mount during Acts 0–1 without `backdrop-filter` or `mask-composite` overlays for locked frame rates; enables a bounded `360px` upper frosted prism (`.glass-monolith-frost`, `6px` blur), fractal crystal scatter, interior caustics, and Double-Fresnel `320dvh` scroll beams in Act 3 (`stage === 'light'`).
+- Rises unlit during Act 2 (`stage === 'slab'`) after silent pre-mount during Acts 0–1 without `backdrop-filter` or `mask-composite` overlays for locked frame rates; enables a bounded `360px` upper frosted prism (`.glass-monolith-frost`, `6px` blur), interior caustics, and Double-Fresnel `320dvh` scroll beams in Act 3 (`stage === 'light'`).
 
 ### C. Dual-Plane Perched Signature (`PerchedSignature.jsx`)
 - `Purgatory` WOFF2 (`/fonts/purgatory.woff2`) positioned dynamically on `--sig-rim` via DOM/canvas baseline measurement (`ResizeObserver` + `document.fonts`).
@@ -143,7 +144,7 @@ d:\Projects\masti\
 4. **Accessibility & Device Parity:**
    - Interactive touch targets `>= 44px` on touch viewports (`min-h-[44px]`), `touch-action: manipulation` on `a, button`.
    - `focus-visible` ring (`ring-1 ring-white/40` / `white/35`) on all interactive controls.
-   - Guard all motion with `useReducedMotion()`, `@media (prefers-reduced-motion: reduce)`, `@media (prefers-reduced-transparency: reduce)`, and `@media (hover: hover) and (pointer: fine)`.
+   - Guard all motion with `useReducedMotion()`, `@media (prefers-reduced-motion: reduce)`, `@media (prefers-reduced-transparency: reduce)`, and `@media (hover: hover) and (pointer: fine)` (and keep `Lenis` wheel-only with `syncTouch: false`).
    - Semantic HTML landmarks (`<header>`, `<main>`, `<section>`, `<nav>`, `<footer>`) with `sr-only` `<h2>` hierarchy (`h1 → h2 → h3`) and WCAG AA contrast (`>= 4.5:1`).
 
 ---

@@ -1,16 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
 const PROXIMITY_PX = 95;
 const FINE_POINTER_QUERY = '(hover: hover) and (pointer: fine)';
 
 /**
- * Hardware-plane Custom Cursor + Batched Proximity Glass Border Catch
- * Hardware SVG cursors eliminate pointer latency completely; this hook syncs
- * cached card geometry to drive subtle localized glass glow at most once per frame.
+ * Hardware-plane Custom Cursor + Frame-Synced Proximity Glass Border Catch
+ * Hardware SVG cursors eliminate pointer latency completely; card proximity glow
+ * syncs synchronously inside Lenis's Motion-driven frame when scrolling.
  */
-export default function CustomCursor() {
+export default function CustomCursor({ subscribeScroll = null, isLenisActive = false }) {
   const shouldReduceMotion = useReducedMotion();
+  const isLenisActiveRef = useRef(false);
+  const syncOnScrollRef = useRef(null);
   const [isFinePointer, setIsFinePointer] = useState(() =>
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
       ? window.matchMedia(FINE_POINTER_QUERY).matches
@@ -42,28 +44,42 @@ export default function CustomCursor() {
 
     const syncCardRects = () => {
       rectsDirty = false;
+      const scrollX = window.scrollX;
+      const scrollY = window.scrollY;
       const cards = document.querySelectorAll('.glass-sub-card, .glass-sub-card-lit');
-      cachedCards = Array.from(cards, (card) => ({
-        card,
-        rect: card.getBoundingClientRect(),
-      }));
+      cachedCards = Array.from(cards, (card) => {
+        const rect = card.getBoundingClientRect();
+        return {
+          card,
+          left: rect.left + scrollX,
+          right: rect.right + scrollX,
+          top: rect.top + scrollY,
+          bottom: rect.bottom + scrollY,
+        };
+      });
     };
 
-    const applyCardGlow = () => {
-      glowRafId = null;
+    const applyCardGlow = (scrollYOverride) => {
+      if (glowRafId !== null) {
+        cancelAnimationFrame(glowRafId);
+        glowRafId = null;
+      }
       if (!hasMoved || shouldReduceMotion) return;
       if (rectsDirty) syncCardRects();
       if (!cachedCards.length) return;
 
-      for (const { card, rect } of cachedCards) {
-        const dx = Math.max(rect.left - pointerX, 0, pointerX - rect.right);
-        const dy = Math.max(rect.top - pointerY, 0, pointerY - rect.bottom);
+      const docX = pointerX + window.scrollX;
+      const docY = pointerY + (typeof scrollYOverride === 'number' ? scrollYOverride : window.scrollY);
+
+      for (const { card, left, right, top, bottom } of cachedCards) {
+        const dx = Math.max(left - docX, 0, docX - right);
+        const dy = Math.max(top - docY, 0, docY - bottom);
         const dist = Math.hypot(dx, dy);
 
         if (dist < PROXIMITY_PX) {
           const glow = Math.max(0, 1 - dist / PROXIMITY_PX);
-          card.style.setProperty('--mx', `${(pointerX - rect.left).toFixed(1)}px`);
-          card.style.setProperty('--my', `${(pointerY - rect.top).toFixed(1)}px`);
+          card.style.setProperty('--mx', `${(docX - left).toFixed(1)}px`);
+          card.style.setProperty('--my', `${(docY - top).toFixed(1)}px`);
           card.style.setProperty('--glow', glow.toFixed(3));
           card.dataset.glowActive = '1';
         } else if (card.dataset.glowActive === '1') {
@@ -73,9 +89,11 @@ export default function CustomCursor() {
       }
     };
 
+    syncOnScrollRef.current = applyCardGlow;
+
     const scheduleGlowSync = () => {
       if (glowRafId === null) {
-        glowRafId = requestAnimationFrame(applyCardGlow);
+        glowRafId = requestAnimationFrame(() => applyCardGlow());
       }
     };
 
@@ -117,18 +135,19 @@ export default function CustomCursor() {
     };
 
     const handleScroll = () => {
-      rectsDirty = true;
-      if (hasMoved) scheduleGlowSync();
+      if (!isLenisActiveRef.current && hasMoved) scheduleGlowSync();
     };
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scrollend', markRectsDirty, { passive: true });
     window.addEventListener('resize', markRectsDirty, { passive: true });
     window.addEventListener('portfolio:layout-settled', markRectsDirty);
     document.addEventListener('mouseleave', handleHide);
     window.addEventListener('blur', handleHide);
 
     return () => {
+      syncOnScrollRef.current = null;
       root.classList.remove('has-custom-cursor');
       if (glowRafId !== null) cancelAnimationFrame(glowRafId);
       mutationObserver?.disconnect();
@@ -136,12 +155,29 @@ export default function CustomCursor() {
       clearAllGlow();
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('scrollend', markRectsDirty);
       window.removeEventListener('resize', markRectsDirty);
       window.removeEventListener('portfolio:layout-settled', markRectsDirty);
       document.removeEventListener('mouseleave', handleHide);
       window.removeEventListener('blur', handleHide);
     };
   }, [isFinePointer, shouldReduceMotion]);
+
+  useEffect(() => {
+    isLenisActiveRef.current = isLenisActive;
+    if (!isLenisActive || !subscribeScroll || !isFinePointer || shouldReduceMotion) {
+      return undefined;
+    }
+
+    const unsubscribe = subscribeScroll((scrollY) => {
+      syncOnScrollRef.current?.(scrollY);
+    });
+
+    return () => {
+      isLenisActiveRef.current = false;
+      unsubscribe();
+    };
+  }, [isLenisActive, subscribeScroll, isFinePointer, shouldReduceMotion]);
 
   return null;
 }
